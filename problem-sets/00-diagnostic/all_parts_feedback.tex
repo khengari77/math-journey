@@ -1,0 +1,653 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage{xcolor}
+
+\definecolor{good}{HTML}{1E8878}
+\definecolor{note}{HTML}{C97A21}
+\definecolor{bad}{HTML}{B23A2E}
+
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{1.8em}{0.9em}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{1.4em}{0.7em}
+\titleformat{\subsubsection}{\normalfont\bfseries}{\thesubsubsection}{1em}{}
+\titlespacing*{\subsubsection}{0pt}{1.1em}{0.5em}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\verdictgood}[1]{\noindent\textbf{\textcolor{good}{Verdict: #1}}\par}
+\newcommand{\verdictbad}[1]{\noindent\textbf{\textcolor{bad}{Verdict: #1}}\par}
+\newcommand{\notebox}[1]{\noindent\textbf{\textcolor{note}{Note:}} #1\par}
+\newcommand{\gapbox}[1]{\noindent\textbf{\textcolor{bad}{The gap:}} #1\par}
+
+\title{\vspace{-2em}Diagnostic Quiz --- Feedback \& Solutions \\ \large All Parts (A--E), Phase 0}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+\noindent\textbf{What this is.} The six standalone feedback documents (Parts A, B, C, D, E1, and
+E2--E3) merged into one file, unchanged in content --- same verdicts, same gaps, same full write-ups.
+For the cross-part synthesis and pacing decisions drawn from all of this together, see
+\texttt{synthesis.pdf} in this directory; for the original handwritten submissions transcribed
+verbatim, see \texttt{all\_parts.pdf}.
+
+\vspace{1em}\hrule\vspace{1.4em}
+
+\section*{Part A --- Logic \& Proof Technique}
+
+\noindent\textbf{Scorecard:} A1 correct. A2 correct strategy, stuck on one algebraic step (exactly
+where you flagged it). A3(a) correct and complete. A3(b) correct conclusion, needs one more line of
+justification. This is a genuinely solid Part A for someone who "doesn't feel good about it" ---
+the instinct in every problem was right; what's missing is small and specific, not foundational.
+
+\subsection*{A1 --- $n^2$ even $\implies$ $n$ even}
+
+\verdictgood{Correct.}
+
+You proved the contrapositive ($n$ odd $\implies n^2$ odd), which is a completely valid --- and
+standard --- way to attack this statement, since direct proof from ``$n^2$ even'' gives you nothing
+to grab onto algebraically.
+
+\textbf{Clean write-up of exactly what you did:}
+
+\begin{proof}
+We prove the contrapositive: if $n$ is odd, then $n^2$ is odd. (This is logically equivalent to the
+original statement, and equivalence is exactly what licenses us to prove this instead.)
+
+Suppose $n$ is odd. Then $n = 2k+1$ for some integer $k$. So
+\[
+n^2 = (2k+1)^2 = 4k^2 + 4k + 1 = 2(2k^2+2k) + 1.
+\]
+Since $2k^2+2k \in \Z$, this expresses $n^2$ as $2\cdot(\text{integer}) + 1$, i.e.\ $n^2$ is odd.
+
+This proves the contrapositive, hence the original statement: if $n^2$ is even, then $n$ is even.
+\end{proof}
+
+\notebox{One habit worth building now, because it pays off enormously once proofs get longer: say
+what you're about to do \emph{before} you do it. You clearly knew you were proving the contrapositive
+--- your first lines say so in your own words --- but the proof itself jumps straight to ``let
+$n=2k+1$'' without a sentence like \emph{``We prove the contrapositive: suppose $n$ is odd.''} A
+reader (including you, in six months) shouldn't have to reconstruct your strategy from the algebra.
+This is the only thing separating this from a textbook-clean proof.}
+
+\subsection*{A2 --- $2^n > n^2$ for all integers $n \geq 5$}
+
+\verdictgood{Base case correct. Strategy for the inductive step correct. One algebraic gap --- here's the nudge.}
+
+You correctly checked $2^5 = 32 > 25 = 5^2$. For the inductive step you assumed $2^k > k^2$
+(the inductive hypothesis, IH) and correctly identified that $2^{k+1} = 2\cdot 2^k$, so multiplying
+the IH by $2$ gives
+\[
+2^{k+1} = 2\cdot 2^k > 2k^2.
+\]
+This is exactly right, and it's the key move. Where you got stuck: you need $2k^2 \geq (k+1)^2$ to
+finish the chain, and that isn't obviously true by inspection --- it needs its own one-line
+justification. That justification is the ``small nudge.''
+
+\textbf{The missing piece:}
+\[
+2k^2 \geq (k+1)^2 = k^2 + 2k + 1 \iff k^2 \geq 2k+1.
+\]
+So everything reduces to the simpler claim $k^2 \geq 2k+1$, which is easy to see directly for
+$k \geq 5$:
+\[
+k^2 = k \cdot k \geq 5k = 2k + 3k \geq 2k + 15 > 2k+1.
+\]
+
+\textbf{Full inductive step, written up:}
+
+\begin{proof}[Inductive step]
+Assume $2^k > k^2$ for some integer $k \geq 5$ (IH). We show $2^{k+1} > (k+1)^2$.
+
+Since $k \geq 5$,
+\[
+k^2 = k\cdot k \geq 5k = 2k+3k \geq 2k+15 > 2k+1,
+\]
+so $k^2 \geq 2k+1$, and therefore
+\[
+2k^2 = k^2 + k^2 \geq k^2 + (2k+1) = (k+1)^2.
+\]
+Combining this with the IH (multiplied by $2$, which preserves the strict inequality since $2>0$):
+\[
+2^{k+1} = 2\cdot 2^k > 2k^2 \geq (k+1)^2.
+\]
+Hence $2^{k+1} > (k+1)^2$, completing the induction. $\blacksquare$
+\end{proof}
+
+\notebox{The general lesson here, not just for this problem: when an inductive step reduces to
+proving \emph{one polynomial inequality} (here, $k^2 \geq 2k+1$), that inequality is usually easiest
+to prove as its own tiny side-lemma, separately from the induction machinery. Don't try to see the
+whole chain $2^{k+1} > 2k^2 \geq (k+1)^2$ at once --- isolate the piece you're actually unsure of
+($2k^2 \geq (k+1)^2$), reduce it algebraically until it's obviously true, then reassemble. You were
+one reduction step away from finding this yourself.}
+
+\subsection*{A3 --- $f : \Z \to \Z$, $f(n) = 2n+1$}
+
+\subsubsection*{(a) Injectivity}
+
+\verdictgood{Correct and complete.}
+
+Your left-column argument is a full, correct proof, on its own:
+
+\begin{proof}
+Suppose $f(a) = f(b)$. Then $2a+1 = 2b+1$, so $2a = 2b$, so $a=b$. Hence $f$ is injective.
+\end{proof}
+
+\notebox{The proof above is already finished --- your right-hand column (setting $b = a+n$ and
+deriving $n=0$) reaches the same conclusion by a second, independent route. It isn't wrong, but it's
+redundant: once you've shown $f(a)=f(b) \implies a=b$ directly, there's nothing left to check. Two
+correct proofs of the same fact side by side is a sign of not fully trusting the first one yet ---
+which is normal early on, but worth noticing. Small additional flag: that second attempt reuses the
+letter $n$ for something new (a shift amount) when $n$ is already the function's input variable in
+$f(n)=2n+1$ --- pick a fresh letter (e.g.\ $d$) whenever a variable name is already ``taken'' in the
+surrounding context, or it becomes very easy to confuse yourself mid-proof.}
+
+\subsubsection*{(b) Surjectivity}
+
+\verdictgood{Correct conclusion, right idea, needs one more line to be airtight.}
+
+You correctly identified \emph{why} $f$ fails to be surjective: every output of $f$ is odd, but the
+codomain $\Z$ also contains even integers. What's missing is spelling out \emph{why} $2n+1$ is always
+odd and $2k$ is always even --- you asserted $2k \neq 2n+1$ but didn't derive it.
+
+\begin{proof}
+$f$ is not surjective. Consider $0 \in \Z$ (the codomain). For $f$ to be surjective, there would need
+to exist $n \in \Z$ with $f(n) = 0$, i.e.\ $2n+1=0$, i.e.\ $n = -\tfrac12$. But $-\tfrac12 \notin \Z$,
+so no such $n$ exists. Hence $0$ has no preimage under $f$, and $f$ is not surjective.
+
+(Equivalently, and this matches your instinct: for any $n \in \Z$, $2n$ is even, so $2n+1$ is odd
+--- the image of $f$ is exactly the set of odd integers, which never includes an even integer like
+$0$.)
+\end{proof}
+
+\notebox{Whenever a proof-by-counterexample is available (``surjectivity fails because \emph{this
+specific element} has no preimage''), it's usually the cleanest way to write ``not surjective'' ---
+it's concrete and impossible to argue with. Your parity argument is also completely valid; it just
+needed the one-sentence reason (even $+1$ = odd) rather than being stated as a given.}
+
+\vspace{1em}\hrule\vspace{1.4em}
+
+\section*{Part B --- Analysis}
+
+\noindent\textbf{Scorecard:} B1 correct --- and not just correct, the way you got there (scratch
+work first, forward proof second) is exactly the professional method. B2 is a real miss, not a slip:
+the series actually \emph{diverges}, and the reasoning used to conclude ``converges'' relies on a
+very common, very false belief about what it means for the terms of a series to shrink to $0$.
+That's not a bad thing to find on a diagnostic --- it's precisely the kind of gap Phase 2 (real
+analysis) exists to close, and it's better to see it now, isolated and explained, than half-buried
+three chapters into a textbook.
+
+\subsection*{B1 --- $\displaystyle\lim_{n\to\infty}\frac{n+1}{2n+3} = \frac12$}
+
+\verdictgood{Correct.}
+
+Two things are worth calling out here --- and worth being precise about which one is actually yours,
+since you flagged (honestly, and this is exactly the right instinct) that you'd looked at other
+solved $\varepsilon$--$N$ examples before attempting this one, though not this specific problem.
+
+\textbf{First:} the scratch-work/forward-proof structure --- work backwards to find $N$, then present
+the proof strictly forwards from ``let $N$ be this'' --- is the standard shape these proofs take, and
+seeing it in other worked examples is a completely legitimate way to pick it up; that's what worked
+examples are for, and it's not a lesser way to learn it. What \emph{is} genuinely yours: recognizing
+that this structure applied to a limit you hadn't seen solved before, and then correctly executing
+the algebra on it --- isolating the right error term, bounding it, solving for $N$, with no wrong
+turns. Pattern-matching a method from examples and correctly re-deriving it on a new problem is real
+skill; it's just a more modest claim than ``invented the method,'' and it's worth keeping that
+distinction straight so we calibrate Phase 1--2 pacing off what's actually true. Keep learning from
+worked examples this way --- with enough repetitions the pattern becomes something you reach for
+without needing the example open next to you.
+
+\textbf{Second, and this is the intuition you said you were missing:} the whole method comes from
+isolating a single \emph{error term}. Write
+\[
+\frac{n+1}{2n+3} - \frac12 = \frac{2(n+1)-(2n+3)}{2(2n+3)} = \frac{-1}{4n+6}.
+\]
+The numerator is a constant ($-1$) --- it does not grow with $n$ --- while the denominator grows
+without bound. That's the entire reason the limit is $\tfrac12$: the ``error'' between
+$\tfrac{n+1}{2n+3}$ and $\tfrac12$ is a fixed number divided by something going to infinity, so it
+shrinks to $0$. Once the error is written as a single fraction like this, ``find $N$ such that the
+error is below $\varepsilon$ for all $n\geq N$'' becomes a mechanical algebra problem: bound
+$|{\rm error}| < \varepsilon$ and solve for $n$. That's exactly what your scratch work did. This
+recipe --- isolate the error as one fraction, bound its absolute value, solve for $n$ --- is
+general and will resurface constantly.
+
+\textbf{The write-up, cleaned up} (your algebra has one line where a sign got scrambled in transit
+--- $2n+2-2n-2+1$ instead of $2n+2-2n-3$ --- but both equal $1$ in absolute value, so it didn't
+affect your answer):
+
+\begin{proof}
+Let $\varepsilon > 0$. Choose $N \in \mathbb{N}$ with $N > \dfrac14\left(\dfrac1\varepsilon - 6\right)$.
+
+Suppose $n \geq N$. Then $n > \dfrac14\left(\dfrac1\varepsilon-6\right)$, so $4n > \dfrac1\varepsilon - 6$,
+so $4n+6 > \dfrac1\varepsilon$, so $\dfrac{1}{4n+6} < \varepsilon$ (using $4n+6>0$).
+
+Therefore
+\[
+\left|\frac{n+1}{2n+3} - \frac12\right| = \left|\frac{2(n+1)-(2n+3)}{2(2n+3)}\right| = \frac{1}{4n+6} < \varepsilon.
+\]
+
+Since $\varepsilon>0$ was arbitrary, $\displaystyle\lim_{n\to\infty}\frac{n+1}{2n+3} = \frac12$. \qed
+\end{proof}
+
+\notebox{Purely optional polish: your bound $N > \frac14(\frac1\varepsilon-6)$ is correct but tight
+and a bit ugly. A looser, easier-to-state bound like $N > \frac{1}{4\varepsilon}$ also works (since
+$\frac{1}{4n+6} < \frac{1}{4n} < \varepsilon$ whenever $n > \frac1{4\varepsilon}$) and is faster to
+write down under time pressure. Not a correctness issue --- just a ``don't over-optimize the bound''
+habit worth having.}
+
+\subsection*{B2 --- Does $\displaystyle\sum_{n=2}^{\infty}\frac{1}{n\ln n}$ converge or diverge?}
+
+\verdictbad{Incorrect. The series diverges.}
+
+\gapbox{You used the fact that the terms $a_n = \frac{1}{n\ln n} \to 0$ to conclude the series
+converges. \emph{This implication is false}, and it's one of the most important false implications
+to permanently rule out early, because it looks so plausible. What's actually true is only the
+\textbf{contrapositive}: if $\lim a_n \neq 0$, the series definitely diverges (this is called the
+\emph{divergence test} / $n$-th term test). If $\lim a_n = 0$, the test is \textbf{inconclusive} ---
+the series might converge, or it might not. Terms shrinking to $0$ is \emph{necessary} for
+convergence, never \emph{sufficient}.}
+
+\textbf{The canonical counterexample} --- worth memorizing, it will save you many times: the harmonic
+series $\sum_{n=1}^\infty \frac1n$ has terms $\frac1n \to 0$, and yet it \emph{diverges}. (Quick
+proof by grouping: $1 + \frac12 + \left(\frac13+\frac14\right) + \left(\frac15+\cdots+\frac18\right) + \cdots$,
+where each parenthesized group sums to at least $\frac12$, so the partial sums grow without bound
+even though individual terms shrink to $0$.) $\sum \frac{1}{n\ln n}$ is, structurally, a slightly
+``thinned out'' harmonic series --- and it turns out the extra $\ln n$ in the denominator \emph{still
+isn't enough} to make it converge.
+
+\textbf{Correct approach: the Integral Test.} Let $f(x) = \dfrac{1}{x\ln x}$ for $x \geq 2$. Since
+$\frac{d}{dx}(x\ln x) = \ln x + 1 > 0$ for $x \geq 2$, $x\ln x$ is increasing, so $f$ is positive,
+continuous, and decreasing on $[2,\infty)$ --- exactly the hypotheses the Integral Test needs. So
+$\sum_{n=2}^\infty f(n)$ converges if and only if $\int_2^\infty f(x)\,dx$ converges.
+
+\begin{align*}
+\int_2^{M} \frac{dx}{x\ln x}
+&= \Big[\ln(\ln x)\Big]_2^{M} \qquad (\text{substitute } u=\ln x,\ du = dx/x)\\
+&= \ln(\ln M) - \ln(\ln 2).
+\end{align*}
+
+As $M \to \infty$, $\ln(\ln M) \to \infty$ (very slowly, but unboundedly). So the improper integral
+diverges, and by the Integral Test,
+\[
+\sum_{n=2}^{\infty} \frac{1}{n\ln n} \quad \text{diverges.}
+\]
+
+\notebox{Two smaller things, both minor compared to the point above. (1) L'H\^opital's rule only
+applies to \emph{indeterminate} forms ($\frac00$ or $\frac{\infty}{\infty}$); $\frac{1}{n\ln n}$ as
+$n\to\infty$ is already a determinate ``constant over infinity'' $\to 0$ --- no rule needed, it's
+just direct. Reaching for L'H\^opital reflexively on any limit-to-$0$ is a habit worth catching now.
+(2) For later reference, the general family $\sum \frac{1}{n(\ln n)^p}$ converges iff $p>1$ (provable
+the same way, via the integral test) --- your problem is exactly the boundary case $p=1$, which
+diverges, just extremely slowly (partial sums grow like $\ln\ln n$). It's a good one to have seen
+early; it's the standard example that ``diverges'' doesn't have to mean ``diverges fast.''}
+
+\vspace{1em}\hrule\vspace{1.4em}
+
+\section*{Part C --- Linear Algebra}
+
+\noindent\textbf{Scorecard:} C1 correct, with one unjustified step worth fixing. C2(a) correct in
+substance but missing one of the three parts of the actual definition --- a fast, mechanical fix, not
+a conceptual gap. C2(b) you asked for a hint rather than guessing, which is exactly right when
+genuinely stuck --- full explanation below, not just a nudge, since you asked for the method itself
+and not just a push. Side note: you mentioned using LADR (Axler) to look things up here --- that's
+literally the book slated for Phase 2B, so this diagnostic is doubling as an early, honest preview of
+how that book reads to you. Good instinct to reach for it.
+
+\subsection*{C1 --- If $Av=\lambda v$ with $A$ invertible, then $A^{-1}v = \frac1\lambda v$}
+
+\verdictgood{Correct, one gap in rigor.}
+
+Your derivation is algebraically clean and does exactly the right thing: start from the eigenvalue
+relation, apply $A^{-1}$ to both sides, and solve for $A^{-1}v$.
+\[
+Av = \lambda v \;\implies\; A^{-1}Av = A^{-1}(\lambda v) \;\implies\; v = \lambda A^{-1}v
+\;\implies\; \frac1\lambda v = A^{-1}v.
+\]
+
+\gapbox{That last step divides by $\lambda$ --- which is only legal if $\lambda \neq 0$, and you
+never said why that's true. It happens to always be true here, but the proof as written doesn't
+establish it, and ``divide by a symbol without checking it's nonzero'' is exactly the kind of silent
+assumption that, in a different problem, would be hiding a real error. Get in the habit of flagging
+every division explicitly. Here the justification is one sentence: since $A$ is invertible, $A$ is
+injective, so its only vector mapping to $0$ is $0$ itself; if $\lambda$ were $0$, then $Av=0$ with
+$v\neq 0$ (eigenvectors are nonzero by definition) would put $v$ in $A$'s kernel, contradicting
+injectivity. So $\lambda \neq 0$, and dividing by it is legal.}
+
+\textbf{Full write-up:}
+
+\begin{proof}
+Since $A$ is invertible, $\lambda \neq 0$: if $\lambda = 0$ then $Av = 0$ with $v \neq 0$, so $v \in
+\ker A$, contradicting that $A$ is injective. So $\lambda \neq 0$ and $\frac1\lambda$ is defined.
+
+From $Av = \lambda v$, apply $A^{-1}$ to both sides:
+\[
+A^{-1}(Av) = A^{-1}(\lambda v) \implies v = \lambda A^{-1}v \implies A^{-1}v = \frac1\lambda v.
+\]
+Since $v \neq 0$, this shows $v$ is an eigenvector of $A^{-1}$ with eigenvalue $\frac1\lambda$. \qed
+\end{proof}
+
+\subsection*{C2 --- $W = \{(x,y,z)\in\R^3 : x+2y-z=0\}$}
+
+\subsubsection*{(a) $W$ is a subspace of $\R^3$}
+
+\verdictgood{Correct reasoning, one missing condition.}
+
+You correctly showed closure under addition and closure under scalar multiplication, with clean
+algebra in both cases. But a subspace test has \emph{three} parts, not two --- exactly as LADR states
+it: (i) the zero vector is in $W$, (ii) $W$ is closed under addition, (iii) $W$ is closed under scalar
+multiplication. You did (ii) and (iii) but never checked (i). This matters for more than just
+completeness: closure under addition and scalar multiplication alone can't distinguish a subspace
+from, say, the \emph{empty set} --- $\varnothing$ vacuously satisfies both closure properties (there's
+nothing to check!) but is not a subspace, precisely because it's missing the zero vector. Checking
+$0 \in W$ is what rules that degenerate case out, and it's normally the fastest part of the proof.
+
+\textbf{Full write-up:}
+
+\begin{proof}
+\textbf{(i) $0 \in W$:} $(0,0,0)$ satisfies $0 + 2(0) - 0 = 0$, so $(0,0,0) \in W$.
+
+\textbf{(ii) Closed under addition:} Let $u=(x_1,y_1,z_1),\ v=(x_2,y_2,z_2) \in W$, so
+$x_1+2y_1-z_1=0$ and $x_2+2y_2-z_2=0$. Then $u+v = (x_1+x_2,\,y_1+y_2,\,z_1+z_2)$, and
+\[
+(x_1+x_2) + 2(y_1+y_2) - (z_1+z_2) = (x_1+2y_1-z_1) + (x_2+2y_2-z_2) = 0+0=0,
+\]
+so $u+v \in W$.
+
+\textbf{(iii) Closed under scalar multiplication:} Let $u=(x,y,z)\in W$ and $a\in\R$. Then
+$au=(ax,ay,az)$, and since $x+2y-z=0$,
+\[
+(ax)+2(ay)-(az) = a(x+2y-z) = a\cdot 0 = 0,
+\]
+so $au \in W$.
+
+All three conditions hold, so $W$ is a subspace of $\R^3$. \qed
+\end{proof}
+
+\subsubsection*{(b) A basis for $W$}
+
+You asked for the method, not just a hint, so here's the general recipe --- it's worth learning as a
+recipe, because it's exactly how you'll find a basis for the null space of any linear system once row
+reduction enters the picture in Phase 2B.
+
+\textbf{The idea:} $W$ is defined by \emph{one} linear equation in three unknowns. One equation lets
+you solve for one variable in terms of the other two, which are then \emph{free} --- you can choose
+them to be anything. Every vector in $W$ is then a specific combination determined by those free
+choices, and the basis vectors are exactly the ``coefficient patterns'' of each free variable.
+
+\textbf{Step 1 --- solve for a dependent variable.} From $x+2y-z=0$, solve for $z$:
+\[
+z = x+2y.
+\]
+$x$ and $y$ are free; $z$ is determined by them.
+
+\textbf{Step 2 --- parametrize.} Every $(x,y,z)\in W$ has the form
+\[
+(x,\,y,\,x+2y) \;=\; x\,(1,0,1) \;+\; y\,(0,1,2), \qquad x,y \in \R.
+\]
+
+\textbf{Step 3 --- read off the basis.} The vectors multiplying the free variables are
+\[
+v_1 = (1,0,1), \qquad v_2 = (0,1,2).
+\]
+
+\textbf{Step 4 --- verify it's actually a basis (spans $W$ \emph{and} is linearly independent):}
+
+\begin{itemize}[leftmargin=1.6em]
+\item \emph{Both lie in $W$:} $1+2(0)-1=0$ and $0+2(1)-2=0$. \checkmark
+\item \emph{They span $W$:} shown directly in Step 2 --- every element of $W$ is $x v_1 + y v_2$ for
+some $x,y\in\R$.
+\item \emph{Linearly independent:} suppose $a v_1 + b v_2 = (0,0,0)$, i.e.\ $(a, b, a+2b) = (0,0,0)$.
+The first coordinate gives $a=0$; the second gives $b=0$. So the only linear combination giving $0$
+is the trivial one.
+\end{itemize}
+
+So $\{(1,0,1),\,(0,1,2)\}$ is a basis for $W$, and $\dim W = 2$ --- consistent with $W$ being a plane
+through the origin in $\R^3$ (one linear constraint removes exactly one dimension: $3 - 1 = 2$).
+
+\notebox{This ``solve for the dependent variables, read off a basis vector per free variable'' pattern
+is the single most useful mechanical skill in early linear algebra --- it's precisely what row
+reduction automates for larger systems with more constraints. Worth drilling on a few more examples
+(try $2$ constraints in $\R^4$, or $1$ constraint in $\R^4$) before Phase 2B, since by then it should
+be closer to automatic than to a hint-requiring puzzle.}
+
+\vspace{1em}\hrule\vspace{1.4em}
+
+\section*{Part D --- Discrete Math \& Number Theory}
+
+\noindent\textbf{Scorecard:} D1 right idea, right factorization, but the same habit from C1 shows up
+again --- two true sub-claims get asserted rather than proved. D2 is the cleanest, most complete proof
+in the whole diagnostic so far: correct pigeonhole setup, correct conclusion, nothing missing.
+
+\subsection*{D1 --- $6 \mid n^3 - n$ for every integer $n$}
+
+\verdictgood{Right strategy and right answer, two unjustified steps.}
+
+Factoring $n^3-n = (n-1)n(n+1)$ and recognizing this as three consecutive integers is exactly the
+move --- that's the whole proof, once it's set up correctly.
+
+\gapbox{Two claims get used but not shown: (1) ``in every 3 consecutive integers there's one divisible
+by 3,'' and (2) ``at least one is divisible by 2.'' Both are true, but a diagnostic-quality proof
+states \emph{why}, not just asserts it --- same issue as C1's unjustified division by $\lambda$. There's also a
+third, quieter gap: even granting both claims, ``divisible by 2 \emph{and} divisible by 3'' doesn't
+immediately give ``divisible by 6'' for free --- that step relies on $2$ and $3$ being coprime. It's a
+one-line fact, but it's the actual hinge of the argument and it never gets named.}
+
+\textbf{Full write-up:}
+
+\begin{proof}
+Write $n^3 - n = (n-1)n(n+1)$, the product of three consecutive integers.
+
+\textbf{Divisible by 3:} Every integer is $\equiv 0, 1,$ or $2 \pmod 3$.
+\begin{itemize}[leftmargin=1.6em]
+\item If $n \equiv 0$, then $3 \mid n$.
+\item If $n \equiv 1$, then $n - 1 \equiv 0$, so $3 \mid (n-1)$.
+\item If $n \equiv 2$, then $n + 1 \equiv 0$, so $3 \mid (n+1)$.
+\end{itemize}
+In every case, one of $n-1, n, n+1$ is divisible by 3.
+
+\textbf{Divisible by 2:} Either $n$ is even, or $n$ is odd --- in which case $n-1$ and $n+1$ are both
+even. Either way, at least one of $n-1, n, n+1$ is divisible by 2.
+
+\textbf{Combining:} $2 \mid (n-1)n(n+1)$ and $3 \mid (n-1)n(n+1)$. Since $\gcd(2,3) = 1$, this forces
+$2 \cdot 3 = 6$ to divide $(n-1)n(n+1)$ as well (a coprime pair each dividing $N$ means their product
+divides $N$ --- this is essentially Euclid's lemma). So $6 \mid n^3 - n$. \qed
+\end{proof}
+
+\notebox{The ``coprime divisors combine by multiplying'' fact is worth having explicitly in your
+toolkit --- it's the same reasoning behind things like ``divisible by 4 and by 9 implies divisible by
+36,'' but it \emph{fails} for non-coprime pairs (divisible by 2 and by 4 does \emph{not} imply divisible
+by 8). Flagging coprimality is what makes the step legal.}
+
+\subsection*{D2 --- Among any 12 integers, two have a difference divisible by 11}
+
+\verdictgood{Correct, complete, and cleanly argued. No gaps.}
+
+This is exactly the right pigeonhole setup: 11 possible residues mod 11 are the \emph{holes}, the 12
+integers are the \emph{pigeons}, $12 > 11$ forces a collision, and a shared residue class translates
+directly into ``their difference is divisible by 11.'' Every step is justified and the algebra
+($a \equiv c$, $b \equiv c \Rightarrow a - b \equiv 0 \pmod{11}$) is correct.
+
+\textbf{Full write-up (essentially what you had, tightened slightly):}
+
+\begin{proof}
+Let $a_1, \dots, a_{12} \in \Z$ be any 12 integers. Each $a_i \bmod 11$ takes one of the 11 values
+$0, 1, \dots, 10$. Since there are 12 integers and only 11 possible residues, by the pigeonhole
+principle at least two of them --- say $a_i \neq a_j$ --- share the same residue:
+\[
+a_i \equiv c \pmod{11}, \qquad a_j \equiv c \pmod{11}
+\]
+for some $c \in \{0, \dots, 10\}$. Subtracting,
+\[
+a_i - a_j \equiv c - c \equiv 0 \pmod{11},
+\]
+so $11 \mid (a_i - a_j)$. \qed
+\end{proof}
+
+\notebox{This is the pigeonhole principle in its most standard form (``$n+1$ objects into $n$ boxes
+$\Rightarrow$ two objects share a box''), and residue classes mod $k$ are one of its most common
+``boxes.'' You reached for it correctly and unaided --- worth remembering as a template, since the same
+pattern (mod-$k$ residues as pigeonholes) reappears constantly in competition number theory.}
+
+\vspace{1em}\hrule\vspace{1.4em}
+
+\section*{Part E --- One Taste of Each Destination}
+
+\noindent\textbf{Scorecard (E1):} E1(a) solves a different equation than the one given --- the dot in
+$\dot X$ got read as ``$dy/dx$'' instead of ``$dX/dt$,'' and there's a separate integration slip on
+top of that. This is exactly the kind of genuinely-new-territory gap Part E is designed to surface,
+not a red flag. E1(b) is the opposite story: the qualitative reasoning about \emph{why} the sign
+matters is correct and well put, with no appeal to the explicit solution needed.
+
+\noindent\textbf{Scorecard (E2--E3):} Both fully correct, no gaps in either. E2: $E[X]=7$ and
+$\mathrm{Var}(X)=\tfrac{35}{6}$, reached by a complete, direct computation from the joint
+distribution of two dice --- warming up on the one-die case first was a good instinct and every
+number downstream checks out. E3: correct truth table, correct conclusion (it \emph{is} a
+tautology) --- and this particular formula is literally the \emph{law of contrapositive}, the same
+principle already leaned on unprompted back in A1. Needing to look up $E[X]/\mathrm{Var}(X)$,
+tautology, and how to read the logical notation is exactly what Part E expects for genuinely new
+material --- it doesn't take anything away from the fact that execution, once the definitions were
+in hand, was flawless on both.
+
+\subsection*{E1(a) --- Solve $\dot X = -3X$, $X(0) = X_0$}
+
+\verdictbad{Incorrect --- a different equation got solved.}
+
+\gapbox{The dot in $\dot X$ is Newton's notation and means specifically $\dfrac{dX}{dt}$ ---
+the rate of change of $X$ \emph{with respect to time}. Writing $\dfrac{dy}{dx} = -3X$ does two
+things at once: it invents a new, unrelated variable $y$, and it demotes $X$ from ``the unknown
+function of time'' to ``the independent variable.'' The equation actually being solved after that
+substitution is a completely different one, and the tell is in the final line: the boxed answer
+$y = -\tfrac32 X + X_0$ has no $t$ anywhere in it. A solution to a differential equation \emph{in
+time} has to be a function of $t$ --- if $t$ never appears, that's a strong signal something
+upstream went sideways, worth checking for on any ODE from here on. There's also a second,
+independent slip inside that (different) equation: $\int -3x\,dx = -\tfrac32x^2 + C$, not
+$-\tfrac32x + C$ --- the $x^2$ got dropped, which is the same arithmetic as integrating a constant
+rather than a linear term.}
+
+\textbf{Full write-up.} The equation is separable: write $\dot X$ as $\dfrac{dX}{dt}$ and separate
+$X$ from $t$ (valid for $X\neq 0$; $X\equiv 0$ is itself a solution, the equilibrium):
+\[
+\frac{dX}{dt} = -3X \quad\Longrightarrow\quad \frac{dX}{X} = -3\,dt.
+\]
+Integrate both sides:
+\[
+\int \frac{dX}{X} = \int -3\,dt \quad\Longrightarrow\quad \ln|X| = -3t + C_1.
+\]
+Exponentiate:
+\[
+|X(t)| = e^{C_1}e^{-3t} \quad\Longrightarrow\quad X(t) = Ce^{-3t}, \qquad C \in \R
+\]
+(absorbing the sign into $C$; $C=0$ recovers the equilibrium solution). Apply the initial condition
+$X(0) = X_0$: since $e^{0}=1$, $C = X_0$. So
+\[
+\boxed{X(t) = X_0 e^{-3t}.}
+\]
+
+\notebox{$\dot x = ax \;\Rightarrow\; x(t) = x_0e^{at}$ is worth having on reflex --- it's the single
+most-used scalar fact in linear control theory. The vector version, $\dot x = Ax \Rightarrow$
+solutions built from $e^{\lambda t}$ where $\lambda$ ranges over the eigenvalues of $A$, is exactly
+where this is going, and E1(b) below is already reasoning correctly about the sign of that same
+$a$. General rule of thumb for notation: a dot over a variable always means $d/dt$ specifically;
+reserve $dy/dx$ for problems where the independent variable is literally called $x$.}
+
+\subsection*{E1(b) --- Why does the sign of the coefficient determine stability?}
+
+\verdictgood{Correct intuition, correctly argued without the explicit solution.}
+
+``Negative feedback stabilizes, positive feedback explodes'' is exactly the right idea, and
+\emph{feedback} is the right word for it --- this is standard control-theory vocabulary, not a loose
+metaphor. Here's the one-line version of the argument underneath it, using only the sign of $\dot x$
+relative to $x$ (no explicit solution needed, as the problem asked):
+
+\begin{itemize}[leftmargin=1.6em]
+\item If $x>0$ and the coefficient is negative, $\dot x = -3x < 0$: $x$ is currently decreasing, i.e.
+being pushed back down toward $0$. Symmetrically, if $x<0$, $\dot x>0$ pushes it back up toward $0$.
+Either way, any displacement from equilibrium is corrected --- \emph{negative} feedback, stable.
+\item If the coefficient is positive, the sign of $\dot x$ matches the sign of $x$: a positive $x$
+keeps growing, a negative $x$ keeps falling. Any displacement is reinforced rather than corrected ---
+\emph{positive} feedback, unstable.
+\end{itemize}
+
+\notebox{This is the same fact as E1(a), viewed from the qualitative side rather than the explicit
+solution --- worth noticing that the reasoning here didn't actually depend on getting (a) right; the
+sign argument stands on its own. That's a good sign for how this track (control theory) tends to be
+learned: qualitative/geometric stability arguments often come more naturally than the algebra that
+produces the explicit solution, and both are needed, but they can be developed somewhat
+independently.}
+
+\subsection*{E2 --- Two fair dice, $X = $ sum. Find $E[X]$ and $\mathrm{Var}(X)$}
+
+\verdictgood{Correct on both counts --- $E[X]=7$, $\mathrm{Var}(X)=\tfrac{35}{6}$.}
+
+Solving the one-die case first ($E[X]=3.5$, $\mathrm{Var}(X)=\tfrac{35}{12}$, both correct) before
+tackling two dice is exactly the right instinct for this kind of problem --- it's also a built-in
+sanity check later, since a fair die's sum of two independent copies should double both quantities.
+
+\textbf{Full write-up.} There are $36$ equally likely outcomes $(d_1,d_2) \in \{1,\dots,6\}^2$. The
+sum $X = d_1+d_2$ ranges over $2,\dots,12$ with counts $1,2,3,4,5,6,5,4,3,2,1$ (the number of ways to
+write each sum), so
+\[
+P(X=k) = \frac{6-|k-7|}{36}, \qquad k = 2,\dots,12.
+\]
+
+\begin{align*}
+E[X] = \sum_k k\cdot P(X=k)
+&= \frac{1}{36}\big(2{\cdot}1+3{\cdot}2+4{\cdot}3+5{\cdot}4+6{\cdot}5+7{\cdot}6\\
+&\qquad\quad {}+8{\cdot}5+9{\cdot}4+10{\cdot}3+11{\cdot}2+12{\cdot}1\big)\\
+&= \frac{252}{36} = 7.
+\end{align*}
+
+For the variance, use $\mathrm{Var}(X) = E[X^2]-E[X]^2$:
+\begin{align*}
+E[X^2] = \sum_k k^2\cdot P(X=k)
+&= \frac{1}{36}\big(4{\cdot}1+9{\cdot}2+16{\cdot}3+25{\cdot}4+36{\cdot}5+49{\cdot}6\\
+&\qquad\quad {}+64{\cdot}5+81{\cdot}4+100{\cdot}3+121{\cdot}2+144{\cdot}1\big)\\
+&= \frac{1974}{36} = 54\tfrac{5}{6}.
+\end{align*}
+\[
+\mathrm{Var}(X) = 54\tfrac56 - 7^2 = 54\tfrac56 - 49 = 5\tfrac56 = \frac{35}{6}.
+\]
+
+\notebox{The direct enumeration above is completely valid and a great way to build the intuition
+once, but it doesn't scale (three dice, or a continuous variable, and the joint table becomes
+unwieldy or impossible). The shortcut, which your one-die warm-up sets up perfectly: if
+$X = X_1+X_2$ with $X_1,X_2$ i.i.d.\ (one die each), \emph{linearity of expectation} always gives
+$E[X]=E[X_1]+E[X_2]=2(3.5)=7$ with no independence assumption needed at all, and because $X_1,X_2$
+are additionally \emph{independent}, variances also add: $\mathrm{Var}(X)=\mathrm{Var}(X_1)+\mathrm{Var}(X_2)=2\left(\tfrac{35}{12}\right)=\tfrac{35}{6}$.
+Same answers, no $36$-row table required --- worth having both tools, since the brute-force version
+is what proves the shortcut is trustworthy in the first place.}
+
+\subsection*{E3 --- Is $(P\to Q)\leftrightarrow(\lnot Q\to\lnot P)$ a tautology?}
+
+\verdictgood{Correct truth table, correct conclusion: yes, it is a tautology.}
+
+\[
+\begin{array}{cc|c|cc|c|c}
+P & Q & P\to Q & \lnot Q & \lnot P & \lnot Q\to\lnot P & (P\to Q)\leftrightarrow(\lnot Q\to\lnot P)\\
+\hline
+T & T & T & F & F & T & T\\
+T & F & F & T & F & F & T\\
+F & T & T & F & T & T & T\\
+F & F & T & T & T & T & T\\
+\end{array}
+\]
+
+Every row of the biconditional comes out $T$, so the formula is a tautology --- and every
+intermediate column is also correct.
+
+\notebox{This formula \emph{is} the law of contrapositive, stated as a logical equivalence rather
+than used as a proof technique: $P\to Q$ and $\lnot Q\to\lnot P$ always have the same truth value,
+which is exactly \emph{why} ``prove the contrapositive'' is a legitimate way to prove an implication
+--- proving one proves the other, for free. This is precisely the move used (correctly, and
+unprompted) back in A1, proving ``$n^2$ even $\implies n$ even'' by proving ``$n$ odd $\implies n^2$
+odd'' instead. Nice to now have the truth-table-level justification for a technique that was already
+being reached for on instinct.}
+
+\end{document}

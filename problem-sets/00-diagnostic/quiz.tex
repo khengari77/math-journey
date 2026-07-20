@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{titlesec}
+
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.8em}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+
+\title{\vspace{-2em}Diagnostic Quiz \\ \large Phase 0 --- Math Journey}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+\noindent\textbf{Purpose.} This is not graded on a curve and it is not a gate. Its only job is to show where things
+are solid, where they're rusty, and where they're genuinely new, so Phase 1--2 of the roadmap can be paced
+correctly instead of guessed. \textbf{Answer what you can. For anything you can't, write down where you got
+stuck} --- that's more useful to me than a blank space or a guess.
+
+\noindent\textbf{Rules.} No calculators needed. No references needed. Take as long as you like; this can be split
+across multiple sittings. Show your reasoning, not just a final answer --- for a diagnostic, \emph{how} you got
+stuck or unstuck matters more than the answer itself.
+
+\vspace{1em}
+\hrule
+\vspace{1em}
+
+\section*{Part A --- Logic \& Proof Technique}
+
+\begin{enumerate}[label=\textbf{A\arabic*.}, leftmargin=2.2em]
+
+\item Let $n \in \Z$. Prove: if $n^2$ is even, then $n$ is even.
+
+\vspace{2em}
+
+\item Prove by induction that for all integers $n \geq 5$,
+\[
+2^n > n^2.
+\]
+
+\vspace{2em}
+
+\item Define $f : \Z \to \Z$ by $f(n) = 2n + 1$.
+\begin{enumerate}[label=(\alph*)]
+    \item Prove that $f$ is injective.
+    \item Is $f$ surjective? Justify your answer.
+\end{enumerate}
+
+\end{enumerate}
+
+\vspace{1em}
+\section*{Part B --- Analysis}
+
+\begin{enumerate}[label=\textbf{B\arabic*.}, leftmargin=2.2em]
+
+\item Using the $\varepsilon$--$N$ definition of the limit of a sequence, prove that
+\[
+\lim_{n \to \infty} \frac{n+1}{2n+3} = \frac{1}{2}.
+\]
+(If you don't remember the formal $\varepsilon$--$N$ definition, write it down as best you recall it first, then
+attempt the proof --- or just describe in words why the limit should be $1/2$.)
+
+\vspace{2em}
+
+\item Does the series $\displaystyle\sum_{n=2}^{\infty} \frac{1}{n \ln n}$ converge or diverge? State which test
+you're using and justify the answer.
+
+\end{enumerate}
+
+\vspace{1em}
+\section*{Part C --- Linear Algebra}
+
+\begin{enumerate}[label=\textbf{C\arabic*.}, leftmargin=2.2em]
+
+\item Let $A$ be an $n \times n$ invertible matrix with eigenvalue $\lambda$ and corresponding eigenvector $v$.
+Prove that $A^{-1}$ has eigenvalue $1/\lambda$ with the same eigenvector $v$.
+
+\vspace{2em}
+
+\item Let $W = \{(x,y,z) \in \R^3 : x + 2y - z = 0\}$.
+\begin{enumerate}[label=(\alph*)]
+    \item Prove that $W$ is a subspace of $\R^3$.
+    \item Find a basis for $W$.
+\end{enumerate}
+
+\end{enumerate}
+
+\vspace{1em}
+\section*{Part D --- Discrete Math \& Number Theory}
+
+\begin{enumerate}[label=\textbf{D\arabic*.}, leftmargin=2.2em]
+
+\item Prove that $n^3 - n$ is divisible by $6$ for every integer $n$.
+
+\vspace{2em}
+
+\item Show that among any $12$ integers, there exist two whose difference is divisible by $11$.
+
+\end{enumerate}
+
+\vspace{1em}
+\section*{Part E --- One Taste of Each Destination}
+
+\noindent These three are here to see where your intuition already lands, not to test material you haven't
+studied yet. A short, honest attempt (even an informal one) is exactly what's useful.
+
+\begin{enumerate}[label=\textbf{E\arabic*.}, leftmargin=2.2em]
+
+\item \emph{(Control theory)} Consider the scalar ODE $\dot{x} = -3x$, $x(0) = x_0$.
+\begin{enumerate}[label=(\alph*)]
+    \item Solve it.
+    \item Without appealing to the explicit solution, explain in a sentence or two why the \emph{sign} of the
+    coefficient ($-3$ versus $+3$) determines whether the equilibrium $x = 0$ is stable.
+\end{enumerate}
+
+\vspace{1.5em}
+
+\item \emph{(AI / probability)} A fair six-sided die is rolled twice. Let $X$ be the sum of the two rolls.
+Compute $E[X]$ and $\mathrm{Var}(X)$.
+
+\vspace{1.5em}
+
+\item \emph{(Type theory / logic)} Determine, by truth table or any other method you like, whether the
+propositional formula
+\[
+(P \to Q) \leftrightarrow (\lnot Q \to \lnot P)
+\]
+is a tautology.
+
+\end{enumerate}
+
+\vspace{2em}
+\hrule
+\vspace{1em}
+\noindent\textit{End of quiz. Send back your answers (photos of handwritten work are completely fine) whenever
+you're ready --- we'll go through them together and use them to lock in Phase 1's pacing.}
+
+\end{document}

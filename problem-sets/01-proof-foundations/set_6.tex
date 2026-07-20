@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{titlesec}
+
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.8em}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\pset}{\mathcal{P}}
+
+\title{\vspace{-2em}Problem Set 6 --- Cardinality + Phase 1 Exit Check \\ \large Phase 1, Proof Foundations (Book of Proof, Ch.~14 territory)}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+\noindent\textbf{Protocol:} Part 1 as always --- lookups welcome and noted (Ch.~14). \textbf{Part 2
+is different:} it's the Phase 1 exit check. Closed book, no lookups, fresh problems. Clean, unaided
+write-ups on all four means Phase 1 is done --- that's the milestone from the roadmap, made
+concrete.
+
+\vspace{1em}
+\hrule
+\vspace{1em}
+
+\section*{Part 1 --- Cardinality}
+
+\begin{enumerate}[label=\textbf{1.\arabic*.}, leftmargin=2.4em]
+
+\item Prove $|\N| = |\Z|$ by writing down an explicit bijection $f : \N \to \Z$ and proving it is
+one. (The picture is ``zig-zag through the integers''; the work is turning the picture into a
+formula --- a two-case formula is fine --- and then actually verifying injective + surjective.)
+
+\vspace{1.5em}
+
+\item Show $|\N \times \N| = |\N|$: describe the diagonal-sweep enumeration of the grid, and
+explain in a sentence or two why it hits every pair exactly once (a fully explicit formula is
+optional; an airtight description is enough). Then, one more sentence: why does this imply the
+rationals are countable, at least informally?
+
+\vspace{1.5em}
+
+\item Cantor's diagonal argument: prove that the interval $(0,1)$ is uncountable. Write it in your
+own words, but the write-up must contain, explicitly: what is assumed (a complete list), how the
+diagonal number is built, why it differs from \emph{every} listed number, and what exactly is
+contradicted. (Fine print you may note and set aside informally: some reals have two decimal
+representations, like $0.4999\ldots = 0.5$; the standard fix is to build the diagonal avoiding the
+digits 0 and 9.)
+
+\vspace{1.5em}
+
+\item Cantor's theorem, the general engine: prove that for \emph{any} set $A$ (finite or not),
+there is no surjection $f : A \to \pset(A)$. Skeleton to work from: suppose $f$ were surjective and
+consider
+\[
+D = \{\, x \in A : x \notin f(x) \,\}.
+\]
+Since $f$ is surjective, $D = f(d)$ for some $d \in A$. Now ask: is $d \in D$? (Both answers go
+wrong --- show how, carefully. Notice afterward how close this is in spirit to Set 1's ``this
+sentence is false.'')
+
+\vspace{1.5em}
+
+\item Quick classification --- countable or uncountable, one line of reasoning each:
+\begin{enumerate}[label=(\alph*)]
+    \item The set of even integers.
+    \item The set of all finite-length binary strings.
+    \item The set of all \emph{infinite} binary sequences.
+    \item $\R \setminus \Q$ (the irrationals). (Hint shape: what would follow if it were
+    countable, given that $\Q$ is?)
+\end{enumerate}
+
+\end{enumerate}
+
+\vspace{1em}
+\section*{Part 2 --- Phase 1 Exit Check (closed book, unaided)}
+
+\noindent Do these in one or two sittings, no references, no lookups. They're fresh instances of
+the four milestone skills, deliberately \emph{not} copies of problems from Sets 1--5. Honest rule:
+if you have to look something up, that's fine --- but then the check isn't passed yet; drill the
+gap and retry with replacements.
+
+\begin{enumerate}[label=\textbf{M\arabic*.}, leftmargin=2.4em]
+
+\item \textbf{(Induction)} Prove that $3 \mid (4^n - 1)$ for all integers $n \geq 0$.
+
+\vspace{1.5em}
+
+\item \textbf{(Contradiction)} Prove that there is no smallest positive rational number.
+
+\vspace{1.5em}
+
+\item \textbf{(Bijections, stated precisely)} Give the precise definition of a bijection. Then
+prove that $f : \R \to \R$ defined by $f(x) = 2x + 5$ is one, and exhibit its inverse.
+
+\vspace{1.5em}
+
+\item \textbf{(Uncountability, in your own words)} In one paragraph, no symbols required: explain
+why the real numbers cannot be listed in a sequence, to someone who knows what a list is but has
+never seen the proof.
+
+\end{enumerate}
+
+\vspace{2em}
+\hrule
+\vspace{1em}
+\noindent\textit{End of Set 6 --- and, if Part 2 comes back clean, end of Phase 1. Next stop:
+Abbott and Axler.}
+
+\end{document}

@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{titlesec}
+
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.8em}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\pset}{\mathcal{P}}
+
+\title{\vspace{-2em}Problem Set 3 --- Contradiction, Iff, Set Proofs, Disproof \\ \large Phase 1, Proof Foundations (Book of Proof, Ch.~6--9 territory)}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+\noindent\textbf{Protocol:} same as always --- attempt cold, Book of Proof (Ch.~6 contradiction,
+Ch.~7 non-conditional proof, Ch.~8 set proofs, Ch.~9 disproof) is the lookup reference, note every
+lookup, and obvious-feeling claims get their one line.
+
+\vspace{1em}
+\hrule
+\vspace{1em}
+
+\section*{Part 1 --- Proof by Contradiction}
+
+\begin{enumerate}[label=\textbf{1.\arabic*.}, leftmargin=2.4em]
+
+\item The classic: prove $\sqrt{2}$ is irrational. Two structural notes before you start: (i) the
+proof needs a fact you personally proved in A1 --- if $n^2$ is even then $n$ is even --- cite it
+when you use it; (ii) the standard setup assumes $\sqrt2 = a/b$ \emph{in lowest terms}, and the
+contradiction lands exactly on that assumption. Make sure your write-up says what is being
+contradicted.
+
+\vspace{1.5em}
+
+\item Prove: the sum of a rational number and an irrational number is irrational. (Notice the
+statement has no ``if--then'' shape you can take a contrapositive of directly --- one reason
+contradiction is the natural tool here.)
+
+\vspace{1.5em}
+
+\item Euclid's theorem: prove there are infinitely many primes. Outline to work from: suppose the
+primes are a finite list $p_1, \dots, p_k$; consider $N = p_1 p_2 \cdots p_k + 1$; derive a
+contradiction. You may take for granted that \emph{every integer $\geq 2$ has at least one prime
+divisor} --- you'll prove that properly (by strong induction) in Set 4. The key step is showing no
+$p_i$ divides $N$: your Set 2 divisibility workhorse (2.2b) does it in one line.
+
+\end{enumerate}
+
+\vspace{1em}
+\section*{Part 2 --- If-and-Only-If \& Existence}
+
+\begin{enumerate}[label=\textbf{2.\arabic*.}, leftmargin=2.4em]
+
+\item Prove: $n^2$ is odd if and only if $n$ is odd ($n \in \Z$). Structure it explicitly as two
+implications, label which direction is (equivalent to) your A1 result, and prove the other one
+fresh. One sentence at the end: why does an ``iff'' \emph{require} both directions?
+
+\vspace{1.5em}
+
+\item Prove there exist irrational numbers $a$ and $b$ such that $a^b$ is rational. Hint to work
+from: consider $\sqrt2^{\sqrt2}$. It's either rational or irrational --- handle each case. (The
+punchline to notice and state in your write-up: the proof succeeds \emph{without ever determining
+which case holds}. Existence proofs are allowed to do that; this is the standard first example of a
+nonconstructive proof.)
+
+\end{enumerate}
+
+\vspace{1em}
+\section*{Part 3 --- Proofs About Sets}
+
+\begin{enumerate}[label=\textbf{3.\arabic*.}, leftmargin=2.4em]
+
+\item Prove $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$ by showing both inclusions
+($\subseteq$ and $\supseteq$) via element-chasing (``let $x \in \dots$''). The C2(a) lesson
+applies: an equality of sets is \emph{two} claims, and both need writing.
+
+\vspace{1.5em}
+
+\item Prove: $A \subseteq B$ if and only if $A \cap B = A$. (Combines Part 2's iff structure with
+element-chasing --- four little arguments in total. Keep the bookkeeping visible.)
+
+\vspace{1.5em}
+
+\item Prove $A \times (B \cap C) = (A \times B) \cap (A \times C)$. (Elements here are ordered
+pairs --- say so, and chase them.)
+
+\end{enumerate}
+
+\vspace{1em}
+\section*{Part 4 --- Disproof}
+
+\noindent A disproof of a universal claim is one honest counterexample, \emph{verified}. The
+verification is the proof content --- ``$n = 41$ fails'' is not done until you've shown it fails.
+
+\begin{enumerate}[label=\textbf{4.\arabic*.}, leftmargin=2.4em]
+
+\item Disprove: for every $n \in \N$, the number $n^2 + n + 41$ is prime. (It holds for a
+suspiciously long time --- part of the exercise is not trusting small evidence. Find a failing $n$
+cleverly rather than by grinding: stare at the formula and ask what $n$ would make a factor
+obvious.)
+
+\vspace{1.5em}
+
+\item Disprove: for all $a, b, c \in \Z$, if $a \mid bc$ then $a \mid b$ or $a \mid c$. Then one
+sentence: what extra hypothesis on $a$ rescues the statement? (Your D1 feedback's coprimality note
+is the neighborhood.)
+
+\vspace{1.5em}
+
+\item Disprove: for all sets $A$ and $B$, \ $\pset(A \cup B) = \pset(A) \cup \pset(B)$. (One
+inclusion is actually true --- identify which, and make your counterexample break the other.)
+
+\end{enumerate}
+
+\vspace{2em}
+\hrule
+\vspace{1em}
+\noindent\textit{End of Set 3. Set 4 is all induction --- including a rematch with A2.}
+
+\end{document}

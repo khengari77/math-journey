@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{titlesec}
+
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.8em}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\pset}{\mathcal{P}}
+
+\title{\vspace{-2em}Problem Set 5 --- Relations \& Functions \\ \large Phase 1, Proof Foundations (Book of Proof, Ch.~11--12 territory)}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+\noindent\textbf{Protocol:} as always. Definitions carry this set --- reflexive/symmetric/
+transitive, equivalence class, injective/surjective/bijective, inverse. Expect to look several of
+them up; that's the design. A property that holds needs a proof; a property that fails needs a
+concrete counterexample --- know which of the two each claim demands before writing.
+
+\vspace{1em}
+\hrule
+\vspace{1em}
+
+\section*{Part 1 --- Relations}
+
+\begin{enumerate}[label=\textbf{1.\arabic*.}, leftmargin=2.4em]
+
+\item For each relation on $\Z$, determine whether it is reflexive, symmetric, and transitive ---
+proof for each property that holds, counterexample for each that fails (nine verdicts total):
+\begin{enumerate}[label=(\alph*)]
+    \item $a \sim b \iff a - b$ is even.
+    \item $a \sim b \iff a \leq b$.
+    \item $a \sim b \iff |a - b| \leq 1$.
+\end{enumerate}
+
+\vspace{1.5em}
+
+\item Fix $n \geq 1$. Prove that congruence mod $n$ ($a \equiv b \pmod n \iff n \mid (a-b)$) is an
+equivalence relation on $\Z$. Then, for $n = 3$: list the distinct equivalence classes explicitly.
+(Transitivity will want the Set 2 divisibility workhorse again.)
+
+\vspace{1.5em}
+
+\item Using your $n=3$ classes from 1.2: verify they \emph{partition} $\Z$ --- every integer is in
+exactly one class. Then state, in your own words (no symbols required), the general theorem
+connecting equivalence relations and partitions. (D2's pigeonhole argument was secretly using this
+partition --- say where.)
+
+\vspace{1.5em}
+
+\item A taste of a different species: consider the relation $\subseteq$ on $\pset(\{1,2\})$.
+\begin{enumerate}[label=(\alph*)]
+    \item It is \emph{not} symmetric --- show this with a counterexample.
+    \item Is every pair of elements comparable (i.e., for all $A, B$, either $A \subseteq B$ or
+    $B \subseteq A$)? Justify.
+    \item One sentence: what makes this relation feel fundamentally different from 1.1(a)? (The
+    words to reach for exist --- ``partial order'' --- but your own description is what's wanted.)
+\end{enumerate}
+
+\end{enumerate}
+
+\vspace{1em}
+\section*{Part 2 --- Functions}
+
+\begin{enumerate}[label=\textbf{2.\arabic*.}, leftmargin=2.4em]
+
+\item Define $f : \Z \to \Z$ by $f(n) = 3n + 1$. Injective? Surjective? Prove or disprove each.
+(Same shape as A3 --- the standard for ``disprove'' is a verified concrete witness, per the A3(b)
+feedback.)
+
+\vspace{1.5em}
+
+\item Define $g : \R \setminus \{2\} \to \R \setminus \{3\}$ by $\displaystyle g(x) = \frac{3x}{x-2}$.
+\begin{enumerate}[label=(\alph*)]
+    \item Find a candidate formula for $g^{-1}$ by solving $y = \frac{3x}{x-2}$ for $x$.
+    \item Verify your candidate lands in the right set: for $y \neq 3$, why is $g^{-1}(y) \neq 2$?
+    \item Conclude $g$ is a bijection. (Note the division you performed in (a) --- what guarantees
+    the denominator isn't zero? C1's lesson: no unjustified divisions.)
+\end{enumerate}
+
+\vspace{1.5em}
+
+\item Composition:
+\begin{enumerate}[label=(\alph*)]
+    \item Prove: if $f : A \to B$ and $g : B \to C$ are both injective, then
+    $g \circ f : A \to C$ is injective.
+    \item Disprove: if $g \circ f$ is injective, then $g$ is injective. (Small finite sets drawn
+    as dots-and-arrows are a perfectly rigorous counterexample here, if every arrow is specified.)
+\end{enumerate}
+
+\vspace{1.5em}
+
+\item Pigeonhole, formalized (the D2 muscle):
+\begin{enumerate}[label=(\alph*)]
+    \item Prove: among any 5 integers, two have the same remainder mod 4 --- phrased
+    function-style: any function from a 5-element set to a 4-element set fails to be injective.
+    One sentence connecting the two phrasings.
+    \item (Stretch --- skip without guilt if it doesn't crack in $\sim$30 minutes.) Prove that
+    among any 51 numbers chosen from $\{1, 2, \dots, 100\}$, one divides another. Hint shape:
+    write each number as $2^a \cdot m$ with $m$ odd; count the possible $m$'s.
+\end{enumerate}
+
+\end{enumerate}
+
+\vspace{2em}
+\hrule
+\vspace{1em}
+\noindent\textit{End of Set 5. Set 6 is cardinality plus the Phase 1 exit check.}
+
+\end{document}

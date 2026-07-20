@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{titlesec}
+
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.8em}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\pset}{\mathcal{P}}
+
+\title{\vspace{-2em}Problem Set 1 --- Sets \& Logic \\ \large Phase 1, Proof Foundations (Book of Proof, Ch.~1--2 territory)}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+\noindent\textbf{How this works} (the problem-first protocol, per the roadmap): attempt each problem
+cold. When a problem uses a concept you don't know or can't pin down precisely, \emph{that} is the
+signal to open Book of Proof (Ch.~1 for sets, Ch.~2 for logic), learn exactly that concept, and come
+back. Note what you looked up, like you did in the diagnostic --- those integrity notes are
+calibration gold, not confessions. ``Done'' means every problem has a written answer in full
+sentences, and --- the standing rule from the diagnostic synthesis --- \textbf{every claim that feels
+too obvious to justify gets its one-line justification anyway.}
+
+\vspace{1em}
+\hrule
+\vspace{1em}
+
+\section*{Part 1 --- Sets}
+
+\begin{enumerate}[label=\textbf{1.\arabic*.}, leftmargin=2.4em]
+
+\item Let $A = \{x \in \Z : x^2 < 10\}$, \quad $B = \{3k+1 : k \in \Z\}$, \quad $C = \{x \in \R : x^2 = -1\}$.
+\begin{enumerate}[label=(\alph*)]
+    \item Write $A$ in list form (curly braces, elements listed).
+    \item Describe $B$ in words. Is $100 \in B$? Is $-2 \in B$? Justify each.
+    \item What is $C$? Would your answer change if $C = \{x \in \mathbb{C} : x^2 = -1\}$?
+\end{enumerate}
+
+\vspace{1.5em}
+
+\item True or false --- one line of justification each. (The empty set and ``element of'' vs.
+``subset of'' are doing all the work here; be precise about which relation each statement claims.)
+\begin{enumerate}[label=(\alph*)]
+    \item $\emptyset \subseteq \emptyset$
+    \item $\emptyset \in \emptyset$
+    \item $\emptyset \in \{\emptyset\}$
+    \item $\{1,2\} \in \{1,2,3\}$
+    \item $\{1,2\} \subseteq \{1,2,3\}$
+    \item $\{1,2\} \in \{\{1,2\},\,3\}$
+\end{enumerate}
+
+\vspace{1.5em}
+
+\item Power sets.
+\begin{enumerate}[label=(\alph*)]
+    \item Write out $\pset(\{a,b\})$ in full.
+    \item Write out $\pset(\pset(\emptyset))$ in full. (Slow down --- this one punishes speed.)
+    \item Conjecture a formula for $|\pset(A)|$ when $|A| = n$, and give an informal argument for
+    why it's right. (A full proof is coming later, in the induction set --- here I want the
+    \emph{reason}, stated in a sentence or two.)
+\end{enumerate}
+
+\vspace{1.5em}
+
+\item Let $A = \{1,2\}$ and $B = \{x,y,z\}$.
+\begin{enumerate}[label=(\alph*)]
+    \item List every element of $A \times B$.
+    \item What is $|A \times B|$ in terms of $|A|$ and $|B|$? One-line reason.
+    \item Is $A \times B = B \times A$? Justify.
+\end{enumerate}
+
+\vspace{1.5em}
+
+\item Set operations, two flavors:
+\begin{enumerate}[label=(\alph*)]
+    \item Working in the universe $U = \{1,2,\dots,10\}$ with $A = \{1,2,3,4,5\}$ and
+    $B = \{4,5,6,7\}$: compute $\overline{A \cup B}$ and $\overline{A} \cap \overline{B}$
+    (overline = complement in $U$). What law did you just verify an instance of? State it in
+    general form.
+    \item Determine, with justification, the set
+    \[
+    \bigcap_{n=1}^{\infty} \left(-\tfrac{1}{n},\, \tfrac{1}{n}\right).
+    \]
+    (Two things to argue: every element of your answer is in every interval, and nothing else is.
+    The second half is where the content lives.)
+\end{enumerate}
+
+\end{enumerate}
+
+\vspace{1em}
+\section*{Part 2 --- Logic}
+
+\begin{enumerate}[label=\textbf{2.\arabic*.}, leftmargin=2.4em]
+
+\item Which of the following are \emph{statements} (sentences that are definitely true or definitely
+false)? For each non-statement, say what's missing.
+\begin{enumerate}[label=(\alph*)]
+    \item $5$ is even.
+    \item $x$ is even.
+    \item Every integer is even or odd.
+    \item This sentence is false.
+\end{enumerate}
+
+\vspace{1.5em}
+
+\item Prove by truth table that the following are logical equivalences, and state each one's common
+name if it has one:
+\begin{enumerate}[label=(\alph*)]
+    \item $\lnot(P \land Q) \;=\; \lnot P \lor \lnot Q$
+    \item $P \Rightarrow Q \;=\; \lnot P \lor Q$
+\end{enumerate}
+Then, in one sentence: why is (b) the reason a conditional with a false hypothesis is automatically
+true (``vacuous truth'')?
+
+\vspace{1.5em}
+
+\item Quantifiers, both directions:
+\begin{enumerate}[label=(\alph*)]
+    \item Translate into symbols: ``every positive real number has a real square root.''
+    \item Translate into English, then decide (with justification) whether it's true:
+    $\exists\, x \in \Z,\ \forall\, y \in \Z,\ x \leq y$.
+    \item Now swap the quantifiers: $\forall\, y \in \Z,\ \exists\, x \in \Z,\ x \leq y$. English
+    translation, true or false, justification --- and one sentence on \emph{why} the answers to (b)
+    and (c) differ (or don't).
+\end{enumerate}
+
+\vspace{1.5em}
+
+\item Write the negation of each, pushing the $\lnot$ all the way inside (no negation symbol should
+be left standing in front of a quantifier when you're done):
+\begin{enumerate}[label=(\alph*)]
+    \item Every prime number is odd.
+    \item $\exists\, x \in \R,\ \forall\, y \in \R,\ y^2 \neq x$.
+    \item $\forall\, \varepsilon > 0,\ \exists\, N \in \N,\ \forall\, n \geq N,\ |a_n - L| < \varepsilon$.
+\end{enumerate}
+(You've met (c) before --- it's the $\varepsilon$--$N$ definition from B1. Its negation is,
+precisely, what it means for a sequence \emph{not} to converge to $L$; getting it mechanically right
+here is a down payment on Phase 2A.)
+
+\vspace{1.5em}
+
+\item Take the statement: ``if $n^2$ is even, then $n$ is even'' (an old friend from A1).
+\begin{enumerate}[label=(\alph*)]
+    \item Write its converse, its contrapositive, and its negation.
+    \item Which of the three is logically equivalent to the original? (You proved the relevant
+    tautology in E3 --- cite it.)
+    \item Is the converse true here? If yes, prove it in two or three lines; if no, give a
+    counterexample.
+\end{enumerate}
+
+\end{enumerate}
+
+\vspace{2em}
+\hrule
+\vspace{1em}
+\noindent\textit{End of Set 1. Send back photos of handwritten work whenever it's done --- it gets
+reviewed like the diagnostic. Set 2 (counting, direct proof, contrapositive) unlocks after.}
+
+\end{document}

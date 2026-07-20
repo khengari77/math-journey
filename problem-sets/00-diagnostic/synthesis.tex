@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage{xcolor}
+
+\definecolor{good}{HTML}{1E8878}
+\definecolor{note}{HTML}{C97A21}
+\definecolor{bad}{HTML}{B23A2E}
+
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{1.6em}{0.8em}
+
+\newcommand{\statgood}[1]{\textbf{\textcolor{good}{#1}}}
+\newcommand{\statnote}[1]{\textbf{\textcolor{note}{#1}}}
+\newcommand{\statbad}[1]{\textbf{\textcolor{bad}{#1}}}
+
+\title{\vspace{-2em}Diagnostic Synthesis --- Phase 0 Wrap-Up \\ \large All Parts (A--E), reviewed 2026-07-15 to 2026-07-19}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+\noindent\textbf{The one-paragraph verdict:} Proof \emph{instincts} --- picking the right technique,
+setting up the right structure --- are consistently good, and noticeably ahead of proof
+\emph{fluency} --- writing every step down with justification. Not a single problem in the whole
+diagnostic used a wrong strategy. The gaps that exist are specific and nameable: one recurring habit
+(asserting true sub-claims instead of proving them), two genuine conceptual misses in
+genuinely-new territory (B2's false converse of the divergence test, E1(a)'s misread ODE notation),
+and some ordinary rust on computational linear algebra. This is close to the ideal profile for
+starting Phase~1: the hard-to-teach part (instinct) is present; the trainable part (rigor habits) is
+exactly what \emph{Book of Proof} trains.
+
+\vspace{1em}\hrule\vspace{1.2em}
+
+\section*{Part-by-part recap}
+
+\begin{itemize}[leftmargin=1.6em, itemsep=0.4em]
+\item \textbf{A (logic \& proof technique):} A1 contrapositive proof correct; A3 injectivity clean,
+surjectivity right with one line missing. A2 (induction) had the right frame but stalled on the
+algebraic sub-lemma $2k^2\geq(k+1)^2$ --- the classic snag on that classic problem. Needed
+definition lookups (induction, injective/surjective), expected at the starting line.
+\item \textbf{B (analysis):} B1 ($\varepsilon$--$N$ limit) correct, with the proof structure honestly
+self-reported as pattern-matched from worked examples and correctly transferred to a new problem.
+B2: concluded ``terms $\to0$ $\Rightarrow$ converges'' --- a real conceptual miss (the false
+converse of the divergence test); the series diverges by the integral test.
+\item \textbf{C (linear algebra):} C1 correct modulo dividing by $\lambda$ without justifying
+$\lambda\neq0$; C2(a) subspace proof missing only the $0\in W$ check; C2(b) basis-finding genuinely
+stuck --- asked for the method rather than guessing, which was the right call.
+\item \textbf{D (discrete math):} D1 right factorization and strategy, sub-claims asserted not
+proved. D2 (pigeonhole) --- fully correct, rigorous, and unaided; the cleanest proof of the
+diagnostic. Almost no lookups needed for the whole part.
+\item \textbf{E (track teasers):} E1(a) miss --- read $\dot X$ as $dy/dx$ rather than $dX/dt$ and
+solved a different equation; E1(b) stability-from-sign intuition correct and independent of (a).
+E2 ($E[X]=7$, $\mathrm{Var}(X)=35/6$) and E3 (contrapositive tautology) both fully correct after
+self-reported definition lookups.
+\end{itemize}
+
+\section*{Triage: solid / rusty / genuinely new}
+
+\statgood{Solid} (needs maintenance, not instruction): choice of proof technique (contrapositive in
+A1 and E3, induction frame in A2, pigeonhole in D2, case analysis in D1); modular-arithmetic
+reasoning; truth tables; direct computation of discrete expectations; the negative-feedback
+intuition for stability; and --- worth naming --- the meta-habits: self-reporting lookups and
+pattern-matching honestly, asking for a method when stuck instead of bluffing.
+
+\statnote{Rusty} (EE-era knowledge, needs reactivation not first contact): computational linear
+algebra beyond mechanics --- basis extraction from a constraint (C2b), the reflex to check edge
+conditions ($\lambda\neq0$, $0\in W$); integration mechanics (the $\int -3x\,dx$ slip in E1);
+general ``justify every step'' discipline, which existed once for calculations but was never trained
+for proofs.
+
+\statbad{Genuinely new} (no prior formal exposure --- plan for first-contact pacing): real analysis
+as a rigorous subject (B2 is the emblem: the divergence test's converse \emph{feels} true until
+analysis teaches otherwise); time-domain ODE language and notation ($\dot x$, solving
+$\dot x = ax$); probability at the level of definitions rather than formulas; formal logical
+notation. None of these are surprises --- they are exactly the subjects the roadmap already routes
+through Phases 2--3.
+
+\section*{The one recurring pattern}
+
+Across A2 (inductive step's algebraic claim), C1 (division by $\lambda$), C2(a) (skipped $0\in W$),
+D1 (both divisibility claims and the coprimality hinge): \textbf{true statements get asserted at
+exactly the moment they need one line of proof}. This is the single highest-leverage habit to break
+in Phase~1, and it's very breakable --- in every instance the justification was within reach; it
+just wasn't written. The working rule going forward, applied in every review: \emph{if a claim feels
+too obvious to justify, that feeling is the cue to write the one-line justification.}
+
+Trajectory note: the pattern is already weakening --- Part A needed several definition lookups,
+Part D was done nearly unaided with D2 fully clean, and E2/E3 were flawless once definitions were
+in hand. The direction of travel is right.
+
+\section*{Pacing decisions (feeding \texttt{ROADMAP.md})}
+
+\begin{enumerate}[leftmargin=1.8em, itemsep=0.4em]
+\item \textbf{Phase 1 stays at $\sim$5--6 weeks, exit by milestone rather than calendar.} The
+instinct evidence says it could compress; the fluency evidence (the recurring pattern above) says
+the reps are needed anyway. Chapters on proof techniques already demonstrated can move fast;
+induction, relations, functions, and cardinality get full weight. Exit when the Phase-1 milestone
+(clean unaided induction and contradiction proofs, precise bijection language, informal
+uncountability argument) is met --- if that happens at week 4, move on.
+\item \textbf{Phase 2A (Abbott) keeps its full estimate.} B2 confirmed analysis is first contact,
+not review. No compression.
+\item \textbf{Phase 2B (Axler) keeps its estimate, with mild optimism.} The C-part evidence
+(right proofs, missing edge checks) suggests the proof style will land; the EE computational base is
+real but should not be mistaken for a head start on coordinate-free material.
+\item \textbf{Control-track pre-work flagged:} before Phase 3's ODE material begins, spend one or
+two short sessions drilling scalar linear ODEs ($\dot x = ax \Rightarrow x(t)=x_0e^{at}$, separation
+of variables, and dot-notation reading) so Hirsch--Smale--Devaney doesn't start on a pothole.
+\item \textbf{Competition thread resources now chosen} (the roadmap deferred this until the
+diagnostic): elementary number theory and counting at AoPS \emph{Introduction to Number Theory} /
+\emph{Introduction to Counting \& Probability} level, run as periodic problem sets through the same
+review workflow as the diagnostic. D1/D2 show this thread starts on firm ground.
+\end{enumerate}
+
+\end{document}

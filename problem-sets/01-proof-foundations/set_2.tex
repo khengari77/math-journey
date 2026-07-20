@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{titlesec}
+
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.8em}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+
+\title{\vspace{-2em}Problem Set 2 --- Counting, Direct Proof, Contrapositive \\ \large Phase 1, Proof Foundations (Book of Proof, Ch.~3--5 territory)}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+\noindent\textbf{Protocol:} same as Set 1 --- attempt cold, look up in Book of Proof (Ch.~3
+counting, Ch.~4 direct proof, Ch.~5 contrapositive) only when a problem forces it, note every
+lookup, full-sentence write-ups, and the standing rule: obvious-feeling claims get their one-line
+justification.
+
+\vspace{1em}
+\hrule
+\vspace{1em}
+
+\section*{Part 1 --- Counting}
+
+\begin{enumerate}[label=\textbf{1.\arabic*.}, leftmargin=2.4em]
+
+\item Warm-up on the multiplication principle:
+\begin{enumerate}[label=(\alph*)]
+    \item How many length-4 strings can be made from the 26 letters A--Z if repetition is allowed?
+    \item How many if repetition is \emph{not} allowed?
+    \item How many 2-element \emph{subsets} does a 6-element set have? Your answer to (b)-style
+    counting will overshoot by a specific factor --- say exactly why, and by how much.
+\end{enumerate}
+
+\vspace{1.5em}
+
+\item Binomial coefficients:
+\begin{enumerate}[label=(\alph*)]
+    \item Compute $\binom{7}{3}$ from the formula.
+    \item Prove Pascal's identity
+    \[
+    \binom{n}{k} = \binom{n-1}{k-1} + \binom{n-1}{k}
+    \]
+    by a \emph{counting argument}, not algebra: fix one particular element $x$ of an $n$-element
+    set and sort the $k$-element subsets by whether they contain $x$. (This ``proof by counting the
+    same thing two ways'' is a genuinely different proof style --- that's the point of the problem.)
+    \item Use the binomial theorem to find the coefficient of $x^3y^2$ in $(x+y)^5$.
+    \item Prove $\displaystyle\sum_{k=0}^{n}\binom{n}{k} = 2^n$ \textbf{two different ways}: once by
+    plugging something clever into the binomial theorem, and once by explaining what both sides
+    count about an $n$-element set (your Set 1 power-set conjecture is the right-hand side).
+\end{enumerate}
+
+\vspace{1.5em}
+
+\item Inclusion-exclusion:
+\begin{enumerate}[label=(\alph*)]
+    \item Explain in a sentence or two why $|A \cup B| = |A| + |B| - |A \cap B|$ for finite sets
+    (what gets double-counted, and where it gets corrected).
+    \item How many integers in $\{1, 2, \dots, 100\}$ are divisible by 2 \emph{or} by 5?
+\end{enumerate}
+
+\end{enumerate}
+
+\vspace{1em}
+\section*{Part 2 --- Direct Proof}
+
+\begin{enumerate}[label=\textbf{2.\arabic*.}, leftmargin=2.4em]
+
+\item Write-up drills (short, but every step from the definitions of even/odd):
+\begin{enumerate}[label=(\alph*)]
+    \item The sum of two odd integers is even.
+    \item The product of two odd integers is odd.
+\end{enumerate}
+
+\vspace{1.5em}
+
+\item Divisibility (from the definition $a \mid b \iff b = ak$ for some $k \in \Z$):
+\begin{enumerate}[label=(\alph*)]
+    \item If $a \mid b$ and $b \mid c$, then $a \mid c$.
+    \item If $a \mid b$ and $a \mid c$, then $a \mid (mb + nc)$ for \emph{every} pair $m, n \in \Z$.
+    (This little workhorse gets used constantly --- including by you, implicitly, in D1.)
+\end{enumerate}
+
+\vspace{1.5em}
+
+\item Proof by cases: show that $n^2 + n$ is even for every $n \in \Z$. State explicitly that
+you're splitting into cases and what the cases are --- the bookkeeping \emph{is} part of the proof.
+
+\end{enumerate}
+
+\vspace{1em}
+\section*{Part 3 --- Contrapositive}
+
+\begin{enumerate}[label=\textbf{3.\arabic*.}, leftmargin=2.4em]
+
+\item Let $x \in \Z$. Prove: if $x^2 - 6x + 5$ is even, then $x$ is odd. (Try it direct first, feel
+where it jams, then switch --- the jam is the lesson.)
+
+\vspace{1.5em}
+
+\item Let $n \in \Z$. Prove: if $3 \nmid n^2$, then $3 \nmid n$. (The contrapositive will want a
+case split on $n \bmod 3$ --- the same muscle as D1.)
+
+\vspace{1.5em}
+
+\item Let $x, y \in \R$. Prove: if $x + y$ is irrational, then $x$ is irrational or $y$ is
+irrational.
+\begin{enumerate}[label=(\alph*)]
+    \item First decide: direct or contrapositive? Write one sentence on why, \emph{before} proving.
+    \item Prove it. (Mind the negation of an ``or'' --- Set 1's De Morgan work is load-bearing
+    here.)
+\end{enumerate}
+
+\end{enumerate}
+
+\vspace{2em}
+\hrule
+\vspace{1em}
+\noindent\textit{End of Set 2. Reviewed like the diagnostic; Set 3 (contradiction, iff, set proofs,
+disproof) follows.}
+
+\end{document}
