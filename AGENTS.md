@@ -72,6 +72,11 @@ for X", usually after having photographed or scanned handwritten work into
    exactly (date header, Topic/Time/Track/Note bullets). If multiple parts are reviewed the same
    day, use a `### YYYY-MM-DD (cont.)` header for the later ones rather than cramming everything
    into one entry. Point the Note at the feedback PDF you just wrote.
+6. **When a full set/part-group under the current phase is completely done** (all parts reviewed,
+   any redo resolved), update the "Progress" section in `README.md`: tick the completed row in the
+   phase's status table, advance the text progress bar, and — only at an actual phase boundary, not
+   mid-phase — update the Mermaid gantt chart's `done`/`active` tags. Don't touch the gantt chart
+   for routine part-level progress; it tracks phases, not sets.
 
 **Tone and grading philosophy** (established through direct user feedback across Parts A–C, holds
 for everything after too):
@@ -95,6 +100,10 @@ One entry per session, using the template at the top of the file itself — read
 before adding an entry rather than freehanding the format. Keep entries short (this is a log, not
 an essay; `diary/` is for longer reflection and is the user's own space, not something you write
 into unprompted). Always convert relative dates to absolute `YYYY-MM-DD` form.
+
+After adding a new dated entry, run `python3 streak.py` from the repo root and update the "Study
+Streak" numbers in `README.md` to match its output — the script reads `STUDY_LOG.md`'s `### `
+headers directly, so it stays accurate as long as this convention is followed.
 
 ## `ROADMAP.md` conventions
 
