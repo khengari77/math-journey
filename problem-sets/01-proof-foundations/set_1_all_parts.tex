@@ -1,0 +1,252 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage{xcolor}
+
+\definecolor{note}{HTML}{C97A21}
+
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{1.6em}{0.8em}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{1.2em}{0.6em}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\pset}{\mathcal{P}}
+\newcommand{\remark}[1]{\begin{quote}\itshape\textcolor{note}{#1}\end{quote}}
+
+\title{\vspace{-2em}Set 1 --- Handwritten Solutions, Transcribed \\ \large Parts 1--2, Phase 1, Proof Foundations}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+\noindent\textbf{What this is.} A verbatim \LaTeX\ transcription of the original handwritten
+submissions for Parts 1--2, including the redo of 2.3(b) and 2.4(b),(c) (shown here in its final,
+corrected form rather than duplicating the earlier wrong attempt). Nothing is corrected ---
+notational reuses, informal justifications, and asides written on the page are all reproduced
+exactly as they appear in the scans. Where the original included a personal note or aside, it's set
+off below in \textcolor{note}{\textit{amber italics}}; a plain italic aside marks a place where a
+hand-drawn diagram isn't reproducible in \LaTeX. For the graded, corrected version, see the
+companion feedback document.
+
+\vspace{1em}\hrule\vspace{1.2em}
+
+\section*{Part 1 --- Sets}
+
+\subsection*{1.1}
+
+\textbf{(a)} $\{-3,-2,-1,0,1,2,3\}$
+
+\textbf{(b)} ``the set of all things in form $3k+1$, such that $k$ is an integer (element of
+$\Z$)''
+
+To determine if $n\in\Z$ is $\in B$ it has to satisfy
+\[
+n \bmod 3 = 1
+\]
+Because
+\[
+(3k+1)\bmod 3 = 1
+\]
+
+Is $100\in B$? Yes, $100\bmod 3 = 1$
+
+Is $-2\in B$? Yes, $-2\bmod 3 = 1$
+
+\textbf{(c)} $C$ is $\varnothing$, because $x^2=-1$ has no real values $\in\R$. If we change it to
+$C=\{x\in C : x^2=-1\}$ then yes it'll become $C=\{i,-i\}$.
+
+\subsection*{1.2}
+
+\textbf{(a)} True, because the empty set is a subset of every set.
+
+\textbf{(b)} False, $\varnothing$ has cardinality of $0$, $|\varnothing|=0$, it can't have any
+elements.
+
+\textbf{(c)} True, $\varnothing\in\{\varnothing\}$ because $|\{\varnothing\}|=1$. It's a set with
+only one element $\varnothing$.
+
+\textbf{(d)} False, $\{1,2,3\}$ contains integers only.
+
+\textbf{(e)} True, the elements $\{1,2\}$ are present in $\{1,2,3\}$.
+
+\textbf{(f)} True, $\{1,2\}$ here is an element of $\{\{1,2\},3\}$.
+
+\subsection*{1.3}
+
+\textbf{(a)} $\{\varnothing,\{a\},\{b\},\{a,b\}\}$
+
+\textbf{(b)} Let's get $\pset(\varnothing)$ 1st.
+\[
+\pset(\varnothing) = \{\varnothing\}
+\]
+Now $\pset(\pset(\varnothing)) = \pset(\{\varnothing\}) = \{\varnothing,\{\varnothing\}\}$
+
+\textbf{(c)}
+\[
+|\pset(A)| = 2^{|A|}
+\]
+because for every element $a$ in the set you have $2$ options: either $a\in$ subset or $a\notin$
+subset. This builds an exponential relationship with every additional element in the set.
+
+\subsection*{1.4}
+
+$A=\{1,2\}$, $B=\{x,y,z\}$
+
+\textbf{(a)} $A\times B = \{(1,x),(1,y),(1,z),(2,x),(2,y),(2,z)\}$
+
+\textbf{(b)} $|A\times B| = |A|\times|B|$, because every element in $A$ pairs once with every
+element in $B$.
+
+\textbf{(c)} No, because the cartesian product results in a set of ordered pairs, so:
+\[
+A\times B = \{(a,b): a\in A,\, b\in B\}, \qquad B\times A = \{(b,a): a\in A,\, b\in B\}
+\]
+
+\subsection*{1.5}
+
+\textbf{(a)} $U=\{1,2,3,4,5,6,7,8,9,10\}$
+
+$A=\{1,2,3,4,5\}$, $B=\{4,5,6,7\}$
+
+$A\cup B = \{1,2,3,4,5,6,7\}$
+
+$\overline A = \{6,7,8,9,10\}$, $\overline B = \{1,2,3,8,9,10\}$
+
+$\overline{A\cup B} = \{8,9,10\}$, $\overline A\cap\overline B=\{8,9,10\}$
+
+\remark{I couldn't find the law in the Book of Proof, but I remembered De Morgan's law. (Side
+note: I found it in chapter 2.)}
+
+In digital logic: $\overline{A+B}=\overline A\cdot\overline B$
+
+In math's logic: $\lnot(A\lor B) = \lnot A\land\lnot B$
+
+\textbf{(b)} \emph{(First attempt:)}
+\[
+I = \left(-\frac1n,\frac1n\right) = \left\{x\in\R : -\frac1n < x < \frac1n,\ n\geq 1,\ n\in\Z\right\}
+\]
+\emph{(A hand-drawn diagram here shows the nested intervals shrinking toward $0$ as $n\to\infty$.)}
+
+\emph{(Restart, 1.5 cont.:)}
+
+$I=\N=\{1,2,3,\dots\}$, \quad $A_i = \left\{x\in\R : -\dfrac1i < x < \dfrac1i\right\}$
+\[
+\bigcap_{i=1}^\infty A_i = 0
+\]
+As $i$ grows the interval gets smaller, eventually reaching $\infty$ where $\frac1\infty=0$. This
+means $A_i$ always has the element $0$.
+
+\vspace{1em}\hrule\vspace{1.2em}
+
+\section*{Part 2 --- Logic}
+
+\subsection*{2.1}
+
+\textbf{(a)} $5$ is even. (statement)
+
+\textbf{(b)} $x$ is even. (Not a statement because $x$ is not a definitive value.)
+
+\textbf{(c)} Every integer is even or odd. (statement)
+
+\textbf{(d)} This sentence is false. (Not a statement because it's a self-referring claim; if we
+say it's false it becomes true, and vice versa.)
+
+\subsection*{2.2}
+
+\[
+\begin{array}{cc|c|c|c|c|c|c|c}
+P & Q & \lnot P & \lnot Q & P\Rightarrow Q & P\land Q & \lnot(P\land Q) & \lnot P\lor\lnot Q &
+\lnot P\lor Q \\
+\hline
+1&1&0&0&1&1&0&0&1\\
+1&0&0&1&0&0&1&1&0\\
+0&1&1&0&1&0&1&1&1\\
+0&0&1&1&1&0&1&1&1\\
+\end{array}
+\]
+
+\textbf{(a)} From the table we can see that indeed $\lnot(P\land Q) = \lnot P\lor\lnot Q$.
+
+\textbf{(b)} Also from the table we can see that indeed $P\Rightarrow Q = \lnot P\lor Q$, because if
+the cond ($P$) is false in the formula $(\lnot P\lor Q) = (1\lor Q) = 1$. So it always true.
+
+\subsection*{2.3}
+
+\textbf{(a)} $\forall\, x>0,\ \exists\, y\in\R,\ y=\sqrt x$
+
+\textbf{(b)} There exists an integer that's less than or equal to every integer.
+
+This statement is false because integers are infinite.
+
+\textbf{(c)} For every integer there exists an integer that's less than or equal to the 1st
+integer.
+
+This statement is true because its a specific case of Archimedean Property.
+
+The reason why b is false because it implies an absolute smallest integer.
+
+\subsection*{2.4}
+
+\textbf{(a)} There's a prime number that's even (not odd).
+
+\textbf{(b)} $\forall\, x\in\R,\ \exists\, y\in\R,\ y^2=x$
+
+\textbf{(c)} $\exists\,\varepsilon>0,\ \forall\, N\in\N,\ \exists\, n\ge N,\ |a_n-L|\ge\varepsilon$
+
+\subsection*{2.5}
+
+\[
+\forall\, n\in\Z,\ (n^2\bmod 2=0)\Rightarrow(n\bmod 2 = 0)
+\]
+\[
+\forall\, n\in\Z,\ E(x)=x\bmod 2,\quad E(n^2)\Rightarrow E(n)
+\]
+\[
+(E(n^2)=0)\Rightarrow(E(n)=0)
+\]
+
+\textbf{(a)} --- the converse
+
+if $n$ is even, then $n$ is even.
+\[
+\forall\, n\in\Z,\ E(n)=n\bmod 2,\quad (E(n)=0)\Rightarrow(E(n^2)=0)
+\]
+
+the contrapositive:
+
+if $n$ is odd then $n^2$ is odd
+\[
+\forall\, n\in\Z,\ E(n) = n\bmod 2,\quad (E(n)=1)\Rightarrow(E(n^2)=1)
+\]
+
+the negation:
+
+if $n^2$ is even then $n$ is odd.
+\[
+\forall\, n\in\Z,\ E(n)=n\bmod 2,\quad (E(n^2)=0)\Rightarrow(E(n)=1)
+\]
+
+\textbf{(b)} The contrapositive
+\[
+(P\Rightarrow Q) \Leftrightarrow (\lnot P\Rightarrow\lnot Q)
+\]
+
+\textbf{(c)} yes
+
+let $n=2k$,
+\[
+n^2 = 4k^2 = 2(2k^2)
+\]
+\[
+n^2\bmod 2 = 2(2k^2)\bmod 2 = 0
+\]
+
+\end{document}

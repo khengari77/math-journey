@@ -1,0 +1,432 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage{xcolor}
+
+\definecolor{good}{HTML}{1E8878}
+\definecolor{note}{HTML}{C97A21}
+\definecolor{bad}{HTML}{B23A2E}
+
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{1.8em}{0.9em}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{1.4em}{0.7em}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Cx}{\mathbb{C}}
+\newcommand{\pset}{\mathcal{P}}
+\newcommand{\verdictgood}[1]{\noindent\textbf{\textcolor{good}{Verdict: #1}}\par}
+\newcommand{\verdictbad}[1]{\noindent\textbf{\textcolor{bad}{Verdict: #1}}\par}
+\newcommand{\notebox}[1]{\noindent\textbf{\textcolor{note}{Note:}} #1\par}
+\newcommand{\gapbox}[1]{\noindent\textbf{\textcolor{bad}{The gap:}} #1\par}
+
+\title{\vspace{-2em}Set 1 --- Feedback \& Solutions \\ \large Parts 1--2, Phase 1, Proof Foundations}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+\noindent\textbf{What this is.} The two standalone feedback documents (Part 1 and Part 2, the
+latter including the redo of 2.3(b) and 2.4(b),(c)) merged into one file, unchanged in content ---
+same verdicts, same gaps, same full write-ups. For the original handwritten submissions transcribed
+verbatim, see \texttt{set\_1\_all\_parts.pdf} in this directory.
+
+\vspace{1em}\hrule\vspace{1.4em}
+
+\section*{Part 1 --- Sets}
+
+\noindent\textbf{Scorecard:} A strong first submission under the new problem-first format. 1.1
+correct throughout. 1.2 all six correct. 1.3 correct throughout, and 1.3(c)'s informal argument is
+genuinely good --- exactly the idea Set 4 will ask you to formalize by induction. 1.4 correct except
+(c), which asserts the right conclusion without quite closing the argument. 1.5(a) fully correct,
+with a nice unprompted connection to digital logic. 1.5(b) --- indexed sets, self-reported as brand
+new --- lands the right final answer, but the harder of the two directions the problem asked for is
+missing; full write-up below.
+
+\subsection*{1.1 --- $A,B,C$}
+
+\verdictgood{Correct throughout.}
+
+\textbf{(a)} $A = \{-3,-2,-1,0,1,2,3\}$ --- correct; $3^2=9<10$ and $4^2=16\not<10$, so $3$ is the
+largest element in absolute value.
+
+\textbf{(b)} Your membership test is exactly right: $n\in B \iff n\bmod 3 = 1$, and both worked
+examples check out ($100 = 3(33)+1$, and $-2 = 3(-1)+1$, so both are $\equiv 1\pmod 3$ --- note that
+$-2\bmod 3$ using the standard math convention (remainder is always taken in $\{0,1,2\}$, never
+negative) is $1$, not $-2$; you used this correctly).
+
+\notebox{One polish point on ``describe $B$ in words'': what you wrote (``all things of the form
+$3k+1$'') is a correct but fairly literal re-reading of the symbols back into English. The more
+useful kind of ``in words'' description is the one you \emph{used} a line later without quite
+labeling it as such: ``the integers that leave remainder $1$ when divided by $3$,'' or equivalently
+``every third integer, one step past a multiple of $3$: $\dots,-5,-2,1,4,7,\dots$.'' That phrasing is
+what actually builds intuition for \emph{why} the mod-3 test works, rather than just restating the
+formula --- worth reaching for that framing first next time a set-builder definition needs
+translating.}
+
+\textbf{(c)} $C=\varnothing$ in $\R$ (correct --- no real number squares to $-1$); $C = \{i,-i\}$ if
+the domain is $\Cx$ instead (correct --- these are exactly the two square roots of $-1$ in $\Cx$).
+
+\notebox{Small notational snag worth catching now: you reused the letter $C$ for two different
+things in the same line --- the name of the set being defined, and (implicitly) the complex numbers,
+which should be written $\Cx$, not $C$. This is the same habit flagged back in the diagnostic's A3
+feedback (reusing $n$ for two different roles) --- whenever a letter is already ``taken'' for
+something in the problem, reach for a different one (here, $\Cx$ is standard and avoids the clash
+entirely).}
+
+\subsection*{1.2 --- True/False}
+
+\verdictgood{All six correct, all six correctly justified.}
+
+\begin{itemize}[leftmargin=1.8em]
+\item[(a)] True --- $\varnothing$ is a subset of every set (vacuously: it has no elements to fail
+the subset test on).
+\item[(b)] False --- $\varnothing$ has zero elements, full stop, so nothing (including $\varnothing$
+itself) is a member of it.
+\item[(c)] True --- $\{\varnothing\}$ is a set with exactly one element, namely $\varnothing$, so
+$\varnothing \in \{\varnothing\}$.
+\item[(d)] False --- the elements of $\{1,2,3\}$ are the numbers $1,2,3$; $\{1,2\}$ is not one of
+them.
+\item[(e)] True --- both elements of $\{1,2\}$ (namely $1$ and $2$) are elements of $\{1,2,3\}$.
+\item[(f)] True --- $\{\{1,2\},3\}$ has exactly two elements, the set $\{1,2\}$ and the number $3$,
+so $\{1,2\}$ is indeed one of them.
+\end{itemize}
+
+\notebox{This whole block is a clean demonstration of keeping $\in$ and $\subseteq$ straight ---
+exactly the distinction the problem was designed to drill, and you didn't blur it once.}
+
+\subsection*{1.3 --- Power sets}
+
+\verdictgood{Correct throughout.}
+
+\textbf{(a)} $\pset(\{a,b\}) = \{\varnothing,\{a\},\{b\},\{a,b\}\}$ --- correct.
+
+\textbf{(b)} $\pset(\varnothing) = \{\varnothing\}$, so $\pset(\pset(\varnothing)) =
+\pset(\{\varnothing\}) = \{\varnothing,\{\varnothing\}\}$ --- correct, and exactly the right instinct
+to compute the inner power set first rather than trying to see the whole thing at once.
+
+\textbf{(c)} $|\pset(A)| = 2^{|A|}$, with the reasoning that each element independently is either in
+or out of a given subset, so the choices multiply. This is exactly right, and it's a genuinely good
+piece of intuition to have built yourself.
+
+\notebox{Hold onto this argument --- Set 4 (problem 1.5) asks you to prove this same fact by
+induction, and the ``each new element doubles the number of subsets, since every existing subset
+either does or doesn't pick it up'' idea \emph{is} the inductive step, just not written as one yet.
+You've already done the hard conceptual part.}
+
+\subsection*{1.4 --- $A=\{1,2\}$, $B=\{x,y,z\}$}
+
+\textbf{(a), (b)} \verdictgood{Both correct.} $A\times B$ has all six pairs listed correctly, and
+$|A\times B| = |A|\cdot|B|$ with the right one-line reason (each element of $A$ pairs with each
+element of $B$ exactly once).
+
+\textbf{(c)} \verdictgood{Correct conclusion, one line short of airtight.}
+
+\gapbox{Writing out $A\times B = \{(a,b):a\in A,\,b\in B\}$ and $B\times A=\{(b,a):a\in A,\,b\in B\}$
+side by side sets up the comparison but doesn't itself finish it --- as written, a reader still has
+to do the last step of noticing \emph{why} these are different sets. The missing sentence: since
+$A=\{1,2\}$ and $B=\{x,y,z\}$ share no elements at all, not even one pair coincides between the two
+products --- e.g.\ $(1,x)\in A\times B$ but $(1,x)\notin B\times A$ (every element of $B\times A$ has
+its \emph{first} coordinate from $B=\{x,y,z\}$, and $1\notin B$). That's the concrete witness that
+makes ``No'' airtight rather than just plausible.}
+
+\notebox{In general, $A\times B \neq B\times A$ whenever $A\neq B$ and both are nonempty --- ordered
+pairs remember order, so swapping the roles almost always changes the set. The one exception worth
+knowing: if $A=B$, then trivially $A\times B = B\times A$.}
+
+\subsection*{1.5 --- Set operations}
+
+\textbf{(a)} \verdictgood{Fully correct.} $\overline{A\cup B} = \{8,9,10\}$ and
+$\overline A \cap \overline B = \{8,9,10\}$ --- matching, as they must. You correctly named this an
+instance of De Morgan's law and stated it in general form, $\lnot(A\lor B) = \lnot A \land \lnot B$.
+
+\notebox{The side-by-side comparison with digital logic's $\overline{A+B}=\overline A\cdot\overline B$
+is exactly the right instinct and worth leaning on more --- Boolean algebra (AND/OR/NOT over
+$\{0,1\}$) and set algebra ($\cap$/$\cup$/complement over subsets of $U$) are, structurally, the same
+algebra wearing two different notations. Every identity you already know from digital logic
+(De Morgan, distributivity, absorption) has a set-theory twin, and vice versa --- that's a real,
+reusable piece of transfer from your EE background, not a coincidence.}
+
+\textbf{(b)} \verdictgood{Correct final answer $\bigcap_{i=1}^\infty A_i = \{0\}$, but only one of the
+two required directions is argued.}
+
+Good instinct to restart with cleaner notation ($I=\N$, $A_i = \left(-\tfrac1i,\tfrac1i\right)$) after
+the first sketch --- that's exactly the right way to handle a genuinely new topic like an indexed
+family.
+
+\gapbox{You showed --- correctly --- that $0 \in A_i$ for every $i$, which gives $\{0\}\subseteq
+\bigcap A_i$. But the problem asked for \emph{both} directions (``every element of your answer is in
+every interval, \emph{and nothing else is}''), and the second direction is the one that's missing.
+The phrase ``eventually reaching $\infty$ where $\tfrac1\infty=0$'' is the right intuition but not a
+valid proof step: there is no index ``$i=\infty$'' in the family $A_1, A_2, A_3, \dots$ --- every
+single $A_i$ has a finite index, and the intersection is over \emph{all} of them, not a limiting one.
+What actually rules out every nonzero $x$ is the Archimedean property (for any positive real number,
+however small, some natural number is bigger than its reciprocal) --- see the write-up below for how
+that closes the gap. Small notational point too: the intersection is a \emph{set}, so it should be
+written $\{0\}$, not bare $0$.}
+
+\textbf{Full write-up.} Let $I = \N = \{1,2,3,\dots\}$ and for each $i\in I$ let $A_i =
+\left(-\tfrac1i,\tfrac1i\right) = \{x\in\R : -\tfrac1i < x < \tfrac1i\}$. Claim:
+$\bigcap_{i=1}^\infty A_i = \{0\}$.
+
+\begin{proof}
+\textbf{($\{0\}\subseteq\bigcap_i A_i$):} For every $i\geq 1$, $\tfrac1i > 0$, so
+$-\tfrac1i < 0 < \tfrac1i$. Hence $0\in A_i$ for every $i$, so $0\in\bigcap_{i=1}^\infty A_i$.
+
+\textbf{($\bigcap_i A_i \subseteq \{0\}$):} Suppose $x\in\bigcap_{i=1}^\infty A_i$ and $x\neq 0$.
+Then $|x|>0$. By the Archimedean property of $\R$, there exists $i_0\in\N$ with
+$i_0 > \tfrac{1}{|x|}$, i.e.\ $\tfrac{1}{i_0} < |x|$. Then $x\notin A_{i_0} =
+\left(-\tfrac{1}{i_0},\tfrac{1}{i_0}\right)$, since $|x| \geq \tfrac1{i_0}$ puts $x$ outside that
+interval --- contradicting $x\in\bigcap_{i=1}^\infty A_i$. So no nonzero $x$ can be in the
+intersection.
+
+Both inclusions give $\bigcap_{i=1}^\infty A_i = \{0\}$. \qed
+\end{proof}
+
+\notebox{This ``no matter how small $\varepsilon>0$ is, some finite $i$ eventually beats it''
+argument (the Archimedean property) is the single most-used closing move in real analysis --- it's
+the same mechanism behind $\lim_{i\to\infty}\tfrac1i = 0$ itself, and you'll use it constantly once
+Phase 2A (Abbott) starts. Worth treating this problem as the template: whenever an intersection or
+limit ``shrinks to a point,'' the two-direction proof (point is in everything; nothing else survives,
+via Archimedean) is the standard shape.}
+
+\vspace{1em}\hrule\vspace{1.4em}
+
+\section*{Part 2 --- Logic}
+
+\noindent\textbf{Scorecard:} 2.1 correct throughout, with sharp reasoning on the self-referential
+(d). 2.2's truth table and both equivalences are fully correct, including a well-reasoned
+vacuous-truth explanation, but (a)'s identity is never named (it's De Morgan's Law, same one from
+1.5(a)). 2.3(a) is correct, with one rigor point noted; 2.3(b) is where the set's central theme
+first slips: it's translated with the wrong quantifier order, which flips both the meaning and the
+correct truth value; 2.3(c) is correct. That same quantifier-order gap resurfaces in 2.4(b) and
+2.4(c): both negations flip the innermost relation but leave the quantifiers untouched, when the
+whole point of negating a quantifier chain is that every quantifier flips too; 2.4(a) is correct.
+2.5(a)'s converse and contrapositive are both correct; the negation is written in the wrong logical
+\emph{form} (a conditional instead of a conjunction). 2.5(b) correctly names the contrapositive as
+the one equivalent to the original and gets it right; the tautology formula written down for it has
+a transcription slip (self-caught, and clearly not a conceptual mix-up given the correct
+contrapositive three lines above). 2.5(c) is a clean, correct three-line proof. Both flagged gaps
+(2.3(b) and 2.4(b),(c)) were then fixed on redo --- see that section at the end.
+
+\subsection*{2.1 --- Statements}
+
+\verdictgood{Correct throughout, with the right justification in every case.}
+
+\begin{itemize}[leftmargin=1.8em]
+\item[(a)] $5$ is even --- a statement (it's definitely \emph{false}, but a statement only needs a
+definite truth value, not a true one).
+\item[(b)] $x$ is even --- not a statement; $x$ is a free variable with no fixed value, so the
+sentence has no definite truth value until $x$ is specified.
+\item[(c)] Every integer is even or odd --- a statement (definitely true).
+\item[(d)] This sentence is false --- not a statement; assuming it's true makes it false, and
+assuming it's false makes it true, so it has no consistent truth value (the Liar paradox).
+\end{itemize}
+
+\subsection*{2.2 --- Truth tables}
+
+\verdictgood{Table and both equivalences correct; the vacuous-truth explanation is exactly right.
+One small gap: (a)'s identity isn't named.}
+
+Your table's seven derived columns ($\lnot P,\lnot Q, P\Rightarrow Q, P\land Q,
+\lnot(P\land Q),\lnot P\lor\lnot Q,\lnot P\lor Q$) are correct in all four rows, and both
+verifications --- $\lnot(P\land Q)=\lnot P\lor\lnot Q$ and $P\Rightarrow Q = \lnot P\lor Q$ --- are
+read off correctly. The one-sentence vacuous-truth explanation is also right: when $P$ is false,
+$\lnot P\lor Q$ becomes $1\lor Q$, which is $1$ regardless of $Q$, so $P\Rightarrow Q$ is
+automatically true.
+
+\gapbox{The problem asked for each identity's common name, ``if it has one.'' (a) has one:
+$\lnot(P\land Q)=\lnot P\lor\lnot Q$ is \emph{De Morgan's Law} --- the same law you correctly named
+back in 1.5(a), just in propositional-logic form instead of set form now. (b),
+$P\Rightarrow Q\equiv\lnot P\lor Q$, is usually called \emph{material implication}; it's less
+commonly taught by name, so not naming it isn't a real miss, but worth having in your back pocket.}
+
+\subsection*{2.3 --- Quantifiers, both directions}
+
+\textbf{(a)} \verdictgood{Correct, with one point on rigor.} Your final answer,
+$\forall\, x\in\{r\in\R: r>0\},\ \exists\, y\in\R,\ y=\sqrt x$, correctly restricts to the positive
+reals --- the set-builder domain restriction is a perfectly valid way to do that, equivalent to the
+$\forall x>0$ shorthand you tried first.
+
+\notebox{One rigor point: writing $y=\sqrt x$ quietly assumes the square-root function already
+exists and is defined at $x$ --- which is close to assuming the very thing the sentence asserts
+(that $x$ \emph{has} a real square root). The more careful translation states the existence claim
+directly, without presupposing a name for the object:
+\[
+\forall\, x\in\R\ \big(x>0 \Rightarrow \exists\, y\in\R,\ y^2=x\big).
+\]
+Same idea, but now nothing is assumed before it's proven to exist --- worth defaulting to $y^2=x$
+over $y=\sqrt x$ whenever a problem is specifically about the \emph{existence} of a root, since
+that's the phrasing that doesn't smuggle in the answer.}
+
+\textbf{(b)} \verdictbad{Incorrect --- wrong quantifier order, which also flips the correct truth
+value. (Fixed on redo --- see the end of this document.)}
+
+\gapbox{The formula is $\exists\, x\in\Z,\ \forall\, y\in\Z,\ x\le y$ --- \emph{there exists} an
+integer $x$ that is $\le$ \emph{every} integer $y$ (i.e.\ $\Z$ has a smallest element). What you
+translated and evaluated --- ``for every integer, there exists another integer that's $\ge$ the
+first'' --- is instead the \emph{swapped}-quantifier statement $\forall x\in\Z,\exists y\in\Z,
+y\ge x$: structurally the same form you used (correctly) for part (c), just with the inequality
+flipped. Mixing up $\exists\forall$ and $\forall\exists$ matters here, because they don't just read
+differently --- they don't have the same truth value. The correct reading of (b) is \textbf{false}:
+$\Z$ has no least element. For any candidate $x$, its predecessor $y=x-1$ satisfies $y<x$, i.e.\
+$x\le y$ fails --- so no matter which $x$ is picked, some $y$ breaks the claim, and
+$\exists x\,\forall y\,(x\le y)$ is false.}
+
+\textbf{(c)} \verdictgood{Correct --- translation, truth value, and justification all right.}
+$\forall\, y\in\Z,\ \exists\, x\in\Z,\ x\le y$: every integer has some integer $\le$ it (e.g.\
+$x=y-1$ always works) --- true.
+
+\notebox{On the ``why do (b) and (c) differ'' question the problem asked for: because (b) was
+translated with the wrong quantifier order, it came out structurally identical to (c) (both
+$\forall\dots\exists\dots$), so the real answer didn't come through. In general,
+$\exists x\,\forall y\,P(x,y) \Rightarrow \forall y\,\exists x\,P(x,y)$ always holds --- if one $x$
+works for every $y$, then certainly for each $y$ some $x$ works, namely that same one --- but the
+\emph{converse} implication does not hold in general, and this pair is the textbook example of it
+failing: (c) is true (a ``local'' witness $x=y-1$ exists for each $y$) while (b) is false (no single
+$x$ works for all $y$ at once). That gap between $\exists\forall$ and $\forall\exists$ is exactly
+what this problem was built to test, and it's worth sitting with until it's automatic --- it
+resurfaces constantly in analysis (uniform vs.\ pointwise continuity is this exact distinction).}
+
+\subsection*{2.4 --- Negations}
+
+\textbf{(a)} \verdictgood{Correct.} ``There's a prime number that's even (not odd)'' is exactly
+$\exists\, p,\ \mathrm{prime}(p)\land\lnot\,\mathrm{odd}(p)$ --- correctly pushed through the single
+$\forall$.
+
+\textbf{(b), (c)} \verdictbad{Both incorrect, same underlying gap: the innermost relation is
+negated, but the quantifiers are left unchanged. (Fixed on redo --- see the end of this document.)}
+
+\gapbox{Negating a chain of quantifiers isn't ``negate the thing at the end'' --- \emph{every}
+quantifier you push $\lnot$ through has to flip ($\forall\leftrightarrow\exists$), and only the
+innermost predicate gets negated, right at the very end. Your final answers for both (b) and (c)
+keep the original quantifier order and only flip the last relation:
+\begin{itemize}[leftmargin=1.8em]
+\item (b): you wrote $\exists\, x\in\R,\ \forall\, y\in\R,\ y^2=x$ --- same $\exists\forall$ order
+as the original. (Your middle, crossed-out attempt had actually started flipping to
+$\forall x\,\exists y$ --- worth trusting that instinct through to the final answer instead of
+reverting.)
+\item (c): you wrote $\forall\,\varepsilon>0,\ \exists\, N\in\N,\ \forall\, n\ge N,\
+|a_n-L|\ge\varepsilon$ --- same $\forall\exists\forall$ order as the original.
+\end{itemize}
+Mechanically, negation pushes through one quantifier at a time via
+$\lnot\forall x\,P(x)\equiv\exists x\,\lnot P(x)$ and $\lnot\exists x\,P(x)\equiv\forall x\,\lnot P(x)$,
+applied repeatedly from the outside in.}
+
+\textbf{Full derivation, (b).} Start from
+$\lnot\big(\exists\, x\in\R,\ \forall\, y\in\R,\ y^2\neq x\big)$:
+\begin{align*}
+&\equiv \forall\, x\in\R,\ \lnot\big(\forall\, y\in\R,\ y^2\neq x\big) \\
+&\equiv \forall\, x\in\R,\ \exists\, y\in\R,\ \lnot(y^2\neq x) \\
+&\equiv \forall\, x\in\R,\ \exists\, y\in\R,\ y^2=x.
+\end{align*}
+Both quantifiers flipped ($\exists\to\forall$, $\forall\to\exists$); only the final step negates
+the relation ($\neq\to=$). In English: ``every real number is the square of some real number'' ---
+and this is \textbf{false}, e.g.\ $x=-1$ has no real square root, consistent with the original
+statement (which asserted such an $x$ exists) being true.
+
+\textbf{Full derivation, (c).} Start from
+$\lnot\big(\forall\,\varepsilon>0,\ \exists\, N\in\N,\ \forall\, n\ge N,\ |a_n-L|<\varepsilon\big)$:
+\begin{align*}
+&\equiv \exists\,\varepsilon>0,\ \lnot\big(\exists\, N\in\N,\ \forall\, n\ge N,\
+|a_n-L|<\varepsilon\big) \\
+&\equiv \exists\,\varepsilon>0,\ \forall\, N\in\N,\ \lnot\big(\forall\, n\ge N,\
+|a_n-L|<\varepsilon\big) \\
+&\equiv \exists\,\varepsilon>0,\ \forall\, N\in\N,\ \exists\, n\ge N,\ |a_n-L|\ge\varepsilon.
+\end{align*}
+All three quantifiers flip; only the final relation is negated. This is precisely ``does not
+converge to $L$'': no matter how small an $\varepsilon$ you're handed, however far out you go
+($N$), there's always some later term ($n\ge N$) still at least $\varepsilon$ away from $L$.
+
+\notebox{This is the same gap as 2.3(b): quantifier order carries real logical content, and
+mechanically transcribing ``same shape, different relation'' is not the same operation as actually
+flipping each quantifier. Worth treating this rule as fixed now --- (c) is literally the definition
+you'll use constantly starting Phase 2A (Abbott) to prove sequences \emph{don't} converge.}
+
+\subsection*{2.5 --- Converse, contrapositive, negation}
+
+Your setup is correct: with $E(n)=n\bmod 2$, the original statement formalizes as
+$\forall\, n\in\Z,\ (E(n^2)=0)\Rightarrow(E(n)=0)$, i.e.\ ``if $n^2$ is even then $n$ is even.''
+
+\textbf{Converse:} \verdictgood{Correct.} (Small wording slip: the English says ``if $n$ is even,
+then $n$ is even,'' repeating the same clause --- clearly meant ``then $n^2$ is even,'' since the
+formula right below it, $(E(n)=0)\Rightarrow(E(n^2)=0)$, has it right.)
+
+\textbf{Contrapositive:} \verdictgood{Fully correct, English and formula both.} ``If $n$ is odd
+then $n^2$ is odd,'' i.e.\ $(E(n)=1)\Rightarrow(E(n^2)=1)$.
+
+\textbf{Negation:} \verdictbad{Wrong logical form.}
+
+\gapbox{The negation of a conditional $P\Rightarrow Q$ is \emph{not} another conditional --- it's
+the conjunction $P\land\lnot Q$. You can get this from your own two answers to 2.2: you proved
+$P\Rightarrow Q\equiv\lnot P\lor Q$ (2.2b), and by De Morgan (2.2a, with $\lnot P$ in place of $P$),
+$\lnot(\lnot P\lor Q)\equiv P\land\lnot Q$. So $\lnot(P\Rightarrow Q)\equiv P\land\lnot Q$. What you
+wrote, ``if $n^2$ is even then $n$ is odd,'' i.e.\ $(E(n^2)=0)\Rightarrow(E(n)=1)$, is a conditional,
+not a conjunction --- a different claim (and, as it happens, also false as a standalone mathematical
+statement: an even $n^2$ actually forces $n$ \emph{even}, not odd, by the very contrapositive you
+proved above). The correct negation is ``$n^2$ is even \emph{and} $n$ is odd,'' i.e.\
+$(E(n^2)=0)\land(E(n)=1)$.}
+
+\textbf{(b)} \verdictgood{Correct --- the contrapositive is indeed the one logically equivalent to
+the original.}
+
+\notebox{The formula written down, $(P\Rightarrow Q)\Leftrightarrow(\lnot P\Rightarrow\lnot Q)$, is
+actually the \emph{inverse}'s tautology rather than the contrapositive's --- self-reported as a
+transcription slip rather than a conceptual mix-up, and consistent with that, your own contrapositive
+three lines above, $(E(n)=1)\Rightarrow(E(n^2)=1)$, i.e.\ $\lnot Q\Rightarrow\lnot P$ (with
+$P=$``$n^2$ even'', $Q=$``$n$ even''), is correct and confirms you have the right form in hand. For
+the record, the tautology that backs up ``the contrapositive is the one logically equivalent to the
+original'' is
+\[
+(P\Rightarrow Q)\ \Leftrightarrow\ (\lnot Q\Rightarrow\lnot P),
+\]
+the exact one built and proved in E3 of the diagnostic --- worth a beat of care on which variable
+gets negated where next time, since $\lnot P\Rightarrow\lnot Q$ (inverse) and
+$\lnot Q\Rightarrow\lnot P$ (contrapositive) look similar on the page but aren't equivalent to the
+original in the same way.}
+
+\textbf{(c)} \verdictgood{Correct, clean three-line proof.} Let $n=2k$. Then $n^2=4k^2=2(2k^2)$, so
+$n^2\bmod 2 = 0$. Exactly the right length and exactly the right idea --- the converse holds here
+because $n$ and $n^2$ share the same parity in general (proved in both directions across (a)--(c)).
+
+\subsection*{Redo --- 2.3(b) and 2.4(b), (c)}
+
+\verdictgood{All three fixed correctly.}
+
+\textbf{2.3(b).} New answer: ``There exists an integer that's less than or equal to every integer''
+--- $\exists\, x\in\Z,\ \forall\, y\in\Z,\ x\le y$, now the right quantifier order, correctly judged
+\textbf{false}.
+
+\notebox{One more polish point on the justification: ``because integers are infinite'' isn't quite
+tight enough on its own --- $\N=\{0,1,2,\dots\}$ is also infinite, and it \emph{does} have a least
+element ($0$). What actually rules out a least integer is that $\Z$ is unbounded \emph{below}: for
+any candidate $x$, $y=x-1$ is a strictly smaller integer, so no $x$ can be $\le$ everything.
+``Infinite'' is necessary context but not sufficient reason; the concrete witness ($x-1$) is what
+closes the argument.}
+
+The closing line --- ``the reason why b is false [is] because it implies an absolute smallest
+integer'' --- is exactly the right insight, and is precisely the $\exists\forall$-vs-$\forall\exists$
+distinction the original feedback described, now correctly identified in your own words.
+
+\notebox{Small additional point on 2.3(c)'s justification: calling it ``a specific case of the
+Archimedean Property'' reaches for a bigger tool than the problem needs --- the Archimedean
+property is about the naturals being unbounded within $\R$ (e.g.\ for any real $r$ there's a
+natural $n>r$), which isn't quite what's being used here. (c) only needs the much more elementary
+fact that $\Z$ is closed under subtracting $1$: for any $y$, $x=y-1$ is an integer with $x\le y$,
+full stop --- no unboundedness argument required. Not wrong to reach for a named theorem, but worth
+checking first whether a one-line direct construction already does the job.}
+
+\textbf{2.4(b), (c).} Both now correctly flip every quantifier:
+$\forall\, x\in\R,\ \exists\, y\in\R,\ y^2=x$ for (b), and
+$\exists\,\varepsilon>0,\ \forall\, N\in\N,\ \exists\, n\ge N,\ |a_n-L|\ge\varepsilon$ for (c) ---
+matching the full derivations above exactly. The mechanical rule (flip every quantifier on the way
+in, negate only the innermost predicate) has landed.
+
+\end{document}
