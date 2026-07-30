@@ -127,6 +127,9 @@ once Part E lands), not continuously.
   divisible by 3"), that's exactly the kind of thing this user's feedback has repeatedly flagged
   as needing an explicit one-line justification, not evidence it can be skipped. Hold submitted
   proofs to that same standard when reviewing.
+- `anki/gaps.tsv` is a deliberately small, curated spaced-repetition deck of the highest-leverage
+  recurring gaps — do not auto-add a card every time a review finds a gap, that defeats the point.
+  New cards only on explicit request; see `anki/README.md` for the actual policy.
 
 ## A note on memory
 

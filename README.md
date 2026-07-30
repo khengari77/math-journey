@@ -1,8 +1,8 @@
 # math-journey
 
 ![Phase](https://img.shields.io/badge/phase-1%20of%205-4C9AFF)
-![Streak](https://img.shields.io/badge/streak-1%20day-F4A259)
-![Study Days](https://img.shields.io/badge/study%20days-5-9B5DE5)
+![Streak](https://img.shields.io/badge/streak-3%20days-F4A259)
+![Study Days](https://img.shields.io/badge/study%20days-7-9B5DE5)
 ![Status](https://img.shields.io/badge/status-active-06A77D)
 
 ![Control Theory](https://img.shields.io/badge/control-theory-2E86AB)
@@ -59,9 +59,9 @@ Full milestone criteria and pacing rationale are in [`ROADMAP.md`](./ROADMAP.md)
 
 Computed from `STUDY_LOG.md`'s dated entries by `streak.py` — run it after adding a new entry and update the numbers below by hand.
 
-- **Current streak:** 1 day (through 2026-07-28)
-- **Longest streak:** 2 days (2026-07-15 to 2026-07-16)
-- **Total study days logged:** 5
+- **Current streak:** 3 days (through 2026-07-30)
+- **Longest streak:** 3 days (2026-07-28 to 2026-07-30)
+- **Total study days logged:** 7
 
 ---
 
@@ -79,3 +79,4 @@ Computed from `STUDY_LOG.md`'s dated entries by `streak.py` — run it after add
 | `src/proofs/` | Written proofs worth keeping as clean, standalone artifacts (LaTeX or Markdown). |
 | `src/mathlib/` | Lean 4 formalizations — starts in Phase 3 (type theory track). Named after Lean's community `mathlib`, not a coincidence to lean into. |
 | `src/projects/` | Anything code-shaped and nontrivial: control system simulations, ML methods implemented from scratch, etc. |
+| `anki/` | Small, curated spaced-repetition deck (`gaps.tsv`) of recurring gaps pulled from review feedback — deliberately kept short. See `anki/README.md`. |
