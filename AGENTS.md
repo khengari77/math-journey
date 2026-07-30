@@ -113,16 +113,51 @@ Don't rewrite phases or pacing estimates mid-phase just because one session went
 that kind of recalibration happens at phase boundaries (currently: end of the Phase 0 diagnostic,
 once Part E lands), not continuously.
 
+## What gets committed
+
+Git history here is deliberately curated, not a mirror of the local working directory. When a
+commit is requested — never proactively, see the overriding rule below — these are the rules for
+what belongs in it.
+
+**Always committed, kept up to date every session:**
+- `STUDY_LOG.md` — every review gets a dated entry.
+- `README.md` — the Study Streak numbers (after every new `STUDY_LOG.md` entry, via
+  `streak.py`) and the Progress section (only at full-set completion, per workflow step 6 above).
+- `AGENTS.md` / `CLAUDE.md` (the same file, symlinked) — whenever the *process* documented here
+  changes.
+- `ROADMAP.md` — at phase boundaries only, per its own conventions above.
+
+**Committed once a full set/part-group is completely done, not before:**
+- The merged `<set>_all_parts.tex/.pdf` (verbatim transcription of every part's handwritten work)
+  and `<set>_all_parts_feedback.tex/.pdf` (merged feedback, per-part `\section*` headers nested as
+  `\subsection*`) — see `problem-sets/00-diagnostic/all_parts*` and
+  `problem-sets/01-proof-foundations/set_1_all_parts*` for the established pattern. Built and
+  committed together, in the same commit.
+- Small curated reference files like `anki/gaps.tsv` and `anki/README.md` — but only on the
+  specific session where a card is actually added or pruned, not routinely.
+
+**Never committed — kept locally, permanently, even after the review is long done:**
+- Per-part handwritten submission scans (`part_X.pdf`, `problem_set_N_M.pdf`, `*.jpg`, etc.) —
+  the user's raw photographed work.
+- Per-part feedback docs (`part_X_feedback.tex/.pdf`, `set_N_partM_feedback.tex/.pdf`) — these are
+  superseded by the merged `all_parts_feedback` once the full set is done; before that point
+  they're working drafts, not repo history.
+- LaTeX build artifacts (`.aux`, `.log`, etc.) — delete these after every compile, never commit
+  them.
+
+**The overriding rule:** don't commit *anything* — even something from the "always committed"
+list above — unless explicitly asked to in that session. "Commit everything we usually commit" is
+shorthand for the rules above, not a standing instruction to commit proactively. Never `git add
+-A`; stage the specific files these rules call for. This is the user's personal study record, and
+unsolicited commits (or worse, pushes) aren't appropriate even though the actions themselves are
+low-risk technically.
+
 ## Things that have bitten us before / watch for
 
 - LaTeX macros: the `good`/`note`/`bad` custom colors and `\verdictgood`/`\notebox`/`\gapbox`
   commands are hand-rolled per-file (each feedback `.tex` redefines them), not from a shared style
   file. If you ever introduce a shared preamble, make sure it doesn't change existing rendered
   output.
-- Don't leave `.aux`/`.log`/other LaTeX build artifacts committed — clean up after every compile.
-- Don't `git add -A` or commit anything in this repo without being explicitly asked — this is the
-  user's personal study record, and unsolicited commits (or worse, pushes) are not appropriate
-  here even though the actions themselves are low-risk technically.
 - If a claim in a proof "feels obviously true" (e.g. "one of any 3 consecutive integers is
   divisible by 3"), that's exactly the kind of thing this user's feedback has repeatedly flagged
   as needing an explicit one-line justification, not evidence it can be skipped. Hold submitted
