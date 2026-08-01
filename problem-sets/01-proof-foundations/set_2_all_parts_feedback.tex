@@ -1,0 +1,440 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage{xcolor}
+
+\definecolor{good}{HTML}{1E8878}
+\definecolor{note}{HTML}{C97A21}
+\definecolor{bad}{HTML}{B23A2E}
+
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{1.8em}{0.9em}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{1.4em}{0.7em}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\verdictgood}[1]{\noindent\textbf{\textcolor{good}{Verdict: #1}}\par}
+\newcommand{\verdictbad}[1]{\noindent\textbf{\textcolor{bad}{Verdict: #1}}\par}
+\newcommand{\notebox}[1]{\noindent\textbf{\textcolor{note}{Note:}} #1\par}
+\newcommand{\gapbox}[1]{\noindent\textbf{\textcolor{bad}{The gap:}} #1\par}
+
+\title{\vspace{-2em}Set 2 --- Feedback \& Solutions \\ \large Parts 1--3, Phase 1, Proof Foundations}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+\noindent\textbf{What this is.} The three standalone feedback documents (Parts 1--3) merged into
+one file, unchanged in content --- same verdicts, same gaps, same full write-ups. For the original
+handwritten submissions transcribed verbatim, see \texttt{set\_2\_all\_parts.pdf} in this
+directory.
+
+\vspace{1em}\hrule\vspace{1.4em}
+
+\section*{Part 1 --- Counting}
+
+\noindent\textbf{Scorecard:} A strong Set 2 opener. 1.1 correct throughout, including a clean
+overshoot-factor explanation in (c). 1.2(a) and (c) are clean binomial-coefficient computations;
+1.2(b)'s Pascal's-identity counting argument has exactly the right case split (contains a fixed
+element vs.\ doesn't), but both cases are asserted rather than fully justified, and the proof never
+states the concluding sentence that actually ties the two cases back into the identity. 1.2(d) is
+correct both ways, with the second way correctly reusing Set 1's power-set result as instructed.
+1.3(a) is a clean, correct explanation of the double-counting fix; 1.3(b) lands the right final
+answer ($60$) but silently uses that $2$ and $5$ are coprime to multiply the moduli for
+$|A\cap B|$ --- worth a one-line justification per this set's own standing rule on obvious-feeling
+claims.
+
+\subsection*{1.1 --- Multiplication principle}
+
+\verdictgood{Correct throughout.}
+
+\textbf{(a)} $26^4 = 456{,}976$ --- correct.
+
+\textbf{(b)} $(26)(25)(24)(23) = 358{,}800$ --- correct.
+
+\textbf{(c)} $\binom62 = 15$, correctly explained: (b)-style (ordered) counting overshoots by a
+factor of $2$, because e.g.\ $\{a,b\}=\{b,a\}$ as sets --- an ordered count treats these as two
+different outcomes, an unordered (subset) count treats them as one.
+
+\notebox{The general version of this is worth having explicitly: the ordered count of $k$ items
+from $n$ is $\frac{n!}{(n-k)!}$, and each unordered $k$-element subset corresponds to exactly $k!$
+ordered arrangements (the number of ways to order its own elements). So dividing by $k!$ converts
+ordered counts to unordered ones: $\binom nk = \frac{n!}{k!(n-k)!}$. Here $k=2$, so $k!=2$ ---
+exactly the overshoot factor you found. This is the same idea 1.2 leans on throughout.}
+
+\subsection*{1.2 --- Binomial coefficients}
+
+\textbf{(a)} \verdictgood{Correct.}
+\[
+\binom73 = \frac{7!}{3!(7-3)!} = \frac{7\times6\times5}{6} = 35.
+\]
+Full expansion shown, correct cancellation, correct answer.
+
+\textbf{(b)} \verdictgood{Right approach, but two justification gaps and the proof stops before
+the actual conclusion.}
+
+\gapbox{The case split (subsets containing a fixed element vs.\ not) is exactly right, but neither
+case is fully justified, and the write-up ends before the step that's actually the proof.
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Contains $1$:} you wrote ``we need $1+(k-1$ elements$)$'' but didn't say where those
+$k-1$ elements come from. The reason the count is specifically $\binom{n-1}{k-1}$: once $1$ is
+fixed as a member, the other $k-1$ slots must be filled from the remaining $n-1$ elements of $A$
+(everything except $1$), and there are exactly $\binom{n-1}{k-1}$ ways to choose $k-1$ elements
+from that pool of $n-1$.
+\item \emph{Does not contain $1$:} asserted with no reasoning at all. The parallel argument: if $1$
+is excluded, all $k$ elements of the subset must come from the remaining $n-1$ elements, giving
+$\binom{n-1}{k}$ ways.
+\item \emph{The missing conclusion:} every $k$-element subset of $A$ either contains $1$ or
+doesn't --- these two cases are mutually exclusive (no subset is in both) and exhaustive (every
+subset is in one or the other). That's exactly what licenses \emph{adding} the two counts:
+$\binom nk = \binom{n-1}{k-1}+\binom{n-1}{k}$. This sentence is the actual proof, and it's the one
+line that never got written down.
+\end{itemize}}
+
+\textbf{Full write-up.} Let $A=\{1,2,\dots,n\}$ and fix the element $1\in A$. Every $k$-element
+subset of $A$ falls into exactly one of two mutually exclusive, exhaustive cases:
+
+\begin{proof}
+\textbf{Subsets containing $1$:} choose the remaining $k-1$ elements from $A\setminus\{1\}$, a set
+of size $n-1$. There are $\binom{n-1}{k-1}$ ways to do this.
+
+\textbf{Subsets not containing $1$:} all $k$ elements must come from $A\setminus\{1\}$, again of
+size $n-1$. There are $\binom{n-1}{k}$ ways to do this.
+
+Since every $k$-element subset of $A$ is in exactly one of these two cases,
+\[
+\binom nk = \binom{n-1}{k-1} + \binom{n-1}{k}. \qedhere
+\]
+\end{proof}
+
+\textbf{(c)} \verdictgood{Correct.} The $x^3y^2$ term is the $k=2$ term in the expansion, with
+coefficient
+\[
+\binom52 = \frac{5!}{2!\,3!} = \frac{5\times4}{2} = 10.
+\]
+Correct identification of which term to use, and correct computation.
+
+\textbf{(d)} \verdictgood{Correct, both ways.}
+
+\emph{First way:} substituting $x=y=1$ into the binomial theorem is exactly the ``plug something
+clever in'' move the problem asked for: $(1+1)^n = 2^n = \sum_{k=0}^n\binom nk$. Clean.
+
+\emph{Second way:} correctly identifies both sides as counting the same thing --- $\sum_k\binom nk$
+counts all subsets of an $n$-element set by summing over every possible size $k$, and $2^n$ counts
+them directly (your own Set 1 power-set result, 1.3(c)). Since both count the total number of
+subsets of the same set, they're equal --- a genuinely nice callback to your own earlier work,
+exactly as the problem intended.
+
+\notebox{Minor style point on the first way: the line ``$\forall a,\ a\in\R,\ x^a=1,\ y^a=1$'' is
+really just saying $1^a=1$ for any exponent $a$ --- true, but the phrasing reads like a new
+universal claim rather than the specific substitution being made. Cleaner: ``since $x=y=1$, every
+term $x^{n-k}y^k = 1^{n-k}\cdot1^k = 1$.'' Not an error, just a clarity polish.}
+
+\subsection*{1.3 --- Inclusion-exclusion}
+
+\textbf{(a)} \verdictgood{Correct, clear, and complete.} Correctly identifies that elements of
+$A\cap B$ get counted twice when naively adding $|A|+|B|$, and that subtracting $|A\cap B|$ once
+corrects this back to counting every element exactly once.
+
+\textbf{(b)} \verdictgood{Correct final answer ($60$), one unjustified step.}
+
+\gapbox{The step $|A\cap B| = \frac{|U|}{5\cdot2} = 10$ silently uses that ``divisible by $2$ and
+by $5$'' is the same as ``divisible by $10$'' --- true here, but \emph{only because}
+$\gcd(2,5)=1$. Multiplying the two moduli only works when they're coprime; e.g.\ ``divisible by $2$
+and by $4$'' is \emph{not} the same as ``divisible by $8$'' (it's just ``divisible by $4$'', since
+divisibility by $4$ already forces divisibility by $2$) --- there the right modulus is
+$\mathrm{lcm}(2,4)=4$, not $2\times4=8$. Since $2$ and $5$ \emph{are} coprime,
+$\mathrm{lcm}(2,5)=2\times5=10$, and that's what actually licenses the shortcut you used here.
+Worth a one-line note next time this pattern shows up: ``since $\gcd(2,5)=1$, a number is divisible
+by both iff it's divisible by $10$.'' This exact distinction (multiply moduli only when coprime,
+use the lcm otherwise) is core number-theory territory and will come up directly in the competition
+thread.}
+
+\vspace{1em}\hrule\vspace{1.4em}
+
+\section*{Part 2 --- Direct Proof}
+
+\noindent\textbf{Scorecard:} A clean Part 2 overall, with one recurring structural habit to watch
+and one real logic-direction issue. 2.1(a) and 2.1(b) (sum/product of two odds) both get the
+algebra and the closure justification right, but both stop one sentence short of their own
+conclusion --- the write-up never actually says ``therefore $m+n$ is even'' / ``therefore $mn$ is
+odd'' by invoking the definition. This is the same ``proof stops right before its own conclusion''
+pattern flagged in 1.2(b) last time, now showing up twice more. 2.2(a) (transitivity of
+divisibility) is correct but never names the witness or justifies that it's an integer --- a
+smaller version of the same habit. 2.2(b) (the $a\mid(mb+nc)$ workhorse lemma) reaches the right
+final answer, but the proof is written backward: it opens by \emph{assuming} the very equation it's
+supposed to derive, rather than substituting directly and reading off the witness. 2.3 (proof by
+cases, $n^2+n$ even) is the strongest write-up here --- both cases are algebraically correct, each one
+explicitly concludes ``is even,'' and the write-up closes with an explicit exhaustiveness
+statement; exactly the habit missing in 2.1.
+
+\subsection*{2.1 --- Write-up drills}
+
+\textbf{(a) Sum of two odds is even.} \verdictgood{Correct algebra and closure justification, but
+the write-up stops one sentence short of its own conclusion.}
+
+\gapbox{You correctly compute $m+n = 2(a+b+1)$ and correctly justify that $a+b+1\in\Z$ (closure of
+$\Z$ under addition, since $a,b\in\Z$). But the proof ends there --- it never takes the last step of
+actually invoking the \emph{definition of even} to close the argument: $m+n=2k$ for some
+$k=a+b+1\in\Z$ is precisely the definition of ``$m+n$ is even,'' and that sentence needs to be
+written, not left implicit. This is the exact same gap as 1.2(b)'s missing concluding sentence,
+now showing up in a much shorter proof --- worth making into a habit: every write-up drill should
+end with an explicit ``therefore \dots\ is even/odd, by definition'' line.}
+
+\textbf{Complete write-up.}
+\begin{proof}
+Let $m,n\in\Z$ be odd. By definition, $m=2a+1$ and $n=2b+1$ for some $a,b\in\Z$. Then
+\[
+m+n = (2a+1)+(2b+1) = 2a+2b+2 = 2(a+b+1).
+\]
+Since $a,b\in\Z$, closure of $\Z$ under addition gives $a+b+1\in\Z$. So $m+n=2k$ for $k=a+b+1\in\Z$,
+which is exactly the definition of even. Therefore $m+n$ is even. \qedhere
+\end{proof}
+
+\textbf{(b) Product of two odds is odd.} \verdictgood{Same pattern as (a): correct algebra and
+closure justification, missing final sentence.}
+
+\gapbox{$mn=2(2ab+a+b)+1$ is correct, and $2ab+a+b\in\Z$ is correctly justified. But again, the
+proof never states ``therefore $mn$ is odd, by definition, since $mn=2k+1$ for
+$k=2ab+a+b\in\Z$.'' Same fix as (a).}
+
+\textbf{Complete write-up.}
+\begin{proof}
+Let $m,n\in\Z$ be odd, so $m=2a+1$, $n=2b+1$ for some $a,b\in\Z$. Then
+\[
+mn = (2a+1)(2b+1) = 4ab+2a+2b+1 = 2(2ab+a+b)+1.
+\]
+Since $a,b\in\Z$, closure of $\Z$ under multiplication and addition gives $2ab+a+b\in\Z$. So
+$mn=2k+1$ for $k=2ab+a+b\in\Z$, which is the definition of odd. Therefore $mn$ is odd. \qedhere
+\end{proof}
+
+\notebox{Both (a) and (b) do the hard part (the algebra and the closure argument) correctly and
+then skip the easy part (restating the definition). It's worth treating that last sentence as
+non-optional --- it's the line that actually makes the computation \emph{a proof of the claim}
+rather than just an algebraic identity.}
+
+\subsection*{2.2 --- Divisibility}
+
+\textbf{(a) Transitivity: $a\mid b,\ b\mid c \Rightarrow a\mid c$.} \verdictgood{Correct, but the
+witness is used without being named or justified.}
+
+\gapbox{You correctly get $c=bj=(ak)j$ and then write ``so $c=aX$ for $X\in\Z$'' --- but $X$ is
+never identified (it's $X=kj$) and its integrality is never justified (it needs closure of $\Z$
+under multiplication: $k,j\in\Z \Rightarrow kj\in\Z$). Compare with 2.1(a)/(b), where you \emph{did}
+spell out the closure step explicitly --- worth being just as explicit here.}
+
+\textbf{Complete write-up.}
+\begin{proof}
+Let $a,b,c\in\Z$ with $a\mid b$ and $b\mid c$. By definition, $b=ak$ for some $k\in\Z$, and $c=bj$
+for some $j\in\Z$. Substituting,
+\[
+c = bj = (ak)j = a(kj).
+\]
+Let $X=kj$. Since $k,j\in\Z$, closure of $\Z$ under multiplication gives $X\in\Z$. So $c=aX$ for
+$X\in\Z$, which is exactly the definition of $a\mid c$. Therefore $a\mid c$. \qedhere
+\end{proof}
+
+\textbf{(b) The workhorse lemma: $a\mid b,\ a\mid c \Rightarrow a\mid(mb+nc)$.}
+\verdictgood{Right final answer, but the proof's logical direction is inverted.}
+
+\gapbox{You wrote ``let's assume $(mb+nc)=ax$'' as your \emph{first} line, then substituted
+$b=ad,\,c=ae$ to get $a(md+ne)=ax$, and concluded $a\mid(mb+nc)$. The trouble: you don't need to
+\emph{assume} $mb+nc=ax$ --- that's the very thing you're trying to prove exists. Read literally,
+starting from the conclusion and manipulating it is circular; it shows that \emph{if} such an $x$
+exists then it satisfies $a(md+ne)=ax$, but never actually constructs $x$. The fix is to run the
+same algebra in the other direction: substitute $b=ad,\,c=ae$ directly into $mb+nc$ (no assumption
+needed), and read off the witness $X=md+ne$ from what you get. The arithmetic you did is exactly
+right --- it's the direction and the missing closure justification for $md+ne\in\Z$ that need
+fixing, not the computation itself.}
+
+\textbf{Complete write-up.}
+\begin{proof}
+Let $a,b,c,m,n\in\Z$ with $a\mid b$ and $a\mid c$. By definition, $b=ad$ and $c=ae$ for some
+$d,e\in\Z$. Then
+\[
+mb+nc = m(ad)+n(ae) = mad+nae = a(md+ne).
+\]
+Let $X=md+ne$. Since $m,d,n,e\in\Z$, closure of $\Z$ under multiplication and addition gives
+$X\in\Z$. So $mb+nc=aX$ for $X\in\Z$, which is exactly the definition of $a\mid(mb+nc)$. Therefore
+$a\mid(mb+nc)$ for every pair $m,n\in\Z$. \qedhere
+\end{proof}
+
+\subsection*{2.3 --- Proof by cases: $n^2+n$ is even}
+
+\verdictgood{Correct, complete, and properly closes each case --- the strongest write-up in this
+batch.}
+
+\textbf{Case $n$ even:} $n=2a$ gives $n^2+n=4a^2+2a=2(2a^2+a)$, with $2a^2+a\in\Z$ correctly
+justified by closure of $\Z$ under multiplication and addition. Correctly concludes ``$n^2+n$ is
+even.''
+
+\textbf{Case $n$ odd:} $n=2a+1$ gives
+\[
+n^2+n = (2a+1)^2+(2a+1) = 4a^2+4a+1+2a+1 = 4a^2+6a+2 = 2(2a^2+3a+1),
+\]
+correctly concluded as even.
+
+Closes with an explicit statement that the two cases are exhaustive --- exactly the bookkeeping the
+problem asked for.
+
+\notebox{This is the fix for 2.1, already working: notice that both cases here end with an explicit
+``is even'' sentence tying the algebra back to the definition, and the write-up closes with an
+explicit exhaustiveness claim. Whatever instinct produced that here is exactly the instinct that
+needs to carry over to every write-up drill --- 2.1(a)/(b) show the same algebra done just as
+correctly, just missing that closing move.}
+
+\vspace{1em}\hrule\vspace{1.4em}
+
+\section*{Part 3 --- Contrapositive}
+
+\noindent\textbf{Scorecard:} Strong Part 3 overall: all three problems correctly identify and
+execute contrapositive (including 3.3's tricky De~Morgan negation of an ``or''), and 3.1's
+crossed-out direct attempt shows genuine engagement with where the direct approach jams. But every
+one of 3.1, 3.2, and 3.3 shares the same gap: after correctly deriving the contrapositive's
+conclusion, the write-up never states the final sentence translating that back into the original
+claim --- it's the ``proof stops one sentence short of its own conclusion'' habit from Part 2
+(1.2(b), 2.1(a), 2.1(b)), now recurring in a new form. Smaller, secondary gaps also recur:
+unjustified closure steps (as in 2.2) show up in all three, and 3.3(b) additionally omits the
+nonzero-denominator clause from the definition of rational. 3.2 also includes a correct but
+unrequested extra case whose key step ($a\bmod3\neq0\Rightarrow a^2\bmod3\neq0$) is asserted rather
+than checked.
+
+\subsection*{3.1 --- Contrapositive: $x^2-6x+5$ even $\Rightarrow$ $x$ odd}
+
+\textbf{On the direct attempt.} \notebox{Your direct attempt (factoring
+$x^2-6x+5=(x-1)(x-5)=2a$) is exactly the right instinct to try first, and it shows precisely why
+direct jams here: to say anything about the parity of $(x-1)(x-5)$ you have to already guess a
+candidate parity for $x$ and test it --- which is functionally the contrapositive already, just
+not labeled as one. You also caught and crossed out a first pass that tested $x=2a+1$ (i.e.\
+assumed $x$ odd) before correctly switching to $x=2a$ (assumed $x$ even) --- that self-correction
+is the right move: assuming $x$ odd tests the \emph{converse} ($x$ odd $\Rightarrow$ expression
+even), not the contrapositive of the target.}
+
+\textbf{Contrapositive.} \verdictgood{Correct setup, correct algebra, correctly concluded --- but
+the write-up cites the abstract logical rule instead of applying it back to this problem's actual
+$P$ and $Q$.}
+
+\gapbox{The computation is fully correct and correctly concluded: $x^2-6x+5=2(2a^2-6a+2)+1$, hence
+odd (closure of $\Z$ under the arithmetic used gives $2a^2-6a+2\in\Z$, worth stating explicitly).
+What's missing is the very last sentence: you write the abstract schema $P\Rightarrow Q \iff
+\lnot Q\Rightarrow\lnot P$, but never plug your own $P$ (``$x^2-6x+5$ is even'') and $Q$ (``$x$ is
+odd'') back into it. The proof needs to end with the concrete sentence: ``this proves
+$\lnot Q\Rightarrow\lnot P$; since that's equivalent to $P\Rightarrow Q$, we conclude: if
+$x^2-6x+5$ is even, then $x$ is odd.'' Citing the rule symbolically isn't the same as applying it
+to this problem in words --- and this exact gap (stopping one line before restating what was
+actually asked) repeats in 3.2 and 3.3 below.}
+
+\textbf{Complete write-up.}
+\begin{proof}
+We prove the contrapositive: if $x$ is even, then $x^2-6x+5$ is odd.
+
+Let $x\in\Z$ with $x$ even. By definition, $x=2a$ for some $a\in\Z$. Then
+\[
+x^2-6x+5 = (2a)^2-6(2a)+5 = 4a^2-12a+5 = 2(2a^2-6a+2)+1.
+\]
+Since $a\in\Z$, closure of $\Z$ under multiplication and addition gives $2a^2-6a+2\in\Z$. So
+$x^2-6x+5=2k+1$ for $k=2a^2-6a+2\in\Z$, which is exactly the definition of odd. Therefore
+$x^2-6x+5$ is odd.
+
+This proves $\lnot Q\Rightarrow\lnot P$ for $P$: ``$x^2-6x+5$ is even'' and $Q$: ``$x$ is odd.''
+Since $P\Rightarrow Q$ is logically equivalent to its contrapositive, we conclude: if $x^2-6x+5$
+is even, then $x$ is odd. \qedhere
+\end{proof}
+
+\subsection*{3.2 --- Contrapositive via case split: $3\nmid n^2\Rightarrow 3\nmid n$}
+
+\verdictgood{Correct contrapositive, correctly executed --- plus an extra (unrequested) case that
+wasn't fully justified, and the same missing final sentence as 3.1.}
+
+\gapbox{The case $n\bmod 3=0$ is the entire proof you need: it establishes the contrapositive
+$3\mid n\Rightarrow 3\mid n^2$, and that alone is sufficient to conclude the target by
+contrapositive-equivalence. Two things to tighten: (1) as in 3.1, the write-up never states the
+closing sentence in terms of the original claim --- it ends at ``therefore $3\mid n^2$ when
+$3\mid n$'' without the further ``\dots which is the contrapositive of the target, so
+$3\nmid n^2\Rightarrow 3\nmid n$.'' (2) You also proved a second, unrequested case ($n\bmod3\neq0$,
+i.e.\ the \emph{converse} $3\nmid n\Rightarrow 3\nmid n^2$) --- not wrong to include, but the step
+``$a\bmod3\neq0\Rightarrow a^2\bmod3\neq0$'' is asserted, not checked. With only $a\in\{1,2\}$ to
+check, this needed the one-line verification $1^2\bmod3=1\neq0$ and $2^2\bmod3=1\neq0$ --- exactly
+the ``obvious-feeling claim'' habit already on the Anki deck.}
+
+\textbf{Complete write-up (the direction actually needed).}
+\begin{proof}
+We prove the contrapositive: if $3\mid n$, then $3\mid n^2$.
+
+Let $n\in\Z$ with $3\mid n$. By definition, $n=3m$ for some $m\in\Z$. Then
+\[
+n^2 = (3m)^2 = 9m^2 = 3(3m^2).
+\]
+Since $m\in\Z$, closure of $\Z$ under multiplication gives $3m^2\in\Z$. So $n^2=3\ell$ for
+$\ell=3m^2\in\Z$, which is exactly the definition of $3\mid n^2$. Therefore $3\mid n^2$.
+
+This proves the contrapositive of the target statement. Since ``if $3\nmid n^2$ then $3\nmid n$''
+is logically equivalent to its contrapositive ``if $3\mid n$ then $3\mid n^2$,'' we conclude: if
+$3\nmid n^2$, then $3\nmid n$. \qedhere
+\end{proof}
+
+\subsection*{3.3 --- Choosing contrapositive, and De Morgan's negation}
+
+\textbf{(a) Direct or contrapositive?} \verdictgood{Correct choice, correctly justified in one
+sentence as asked.}
+
+\notebox{Right instinct, worth one sentence of ``why'' underneath your own: irrationality is a
+\emph{negative} definition (there is no $p/q$ representation), which is awkward to manipulate
+directly. Rationality is a \emph{positive}, constructive definition ($\exists\,p,q$), so the
+contrapositive direction lets you actually compute --- add two fractions and read off the witness
+--- instead of reasoning about the absence of a representation.}
+
+\textbf{(b) Proof.} \verdictgood{Correctly negates the ``or'' via De~Morgan and correctly executes
+the fraction algebra --- but omits the nonzero-denominator half of the definition of rational,
+skips the closure justification, and has the same missing final sentence as 3.1 and 3.2.}
+
+\gapbox{Three things to tighten, in order of importance. (1) $x=a/b,\,y=c/d$ needs $b\neq0,d\neq0$
+stated as part of the definition of rational --- without it, $a/b$ isn't even well-defined, and the
+final step needs $bd\neq0$ specifically to know $(ad+bc)/bd$ is a valid fraction. (2)
+$ad+bc\in\Z$ and $bd\in\Z$ (closure of $\Z$ under multiplication/addition) is used but not stated
+--- same habit as 2.2. (3) The write-up ends with a half-finished sentence naming ``the
+contrapositive of [the target]'' but never completes it. The good news: the De~Morgan step itself
+--- negating ``$x$ irrational or $y$ irrational'' to ``$x$ rational and $y$ rational,'' and
+``$x+y$ irrational'' to ``$x+y$ rational'' --- is exactly right, which was the actual hard part of
+this problem.}
+
+\textbf{Complete write-up.}
+\begin{proof}
+We prove the contrapositive: if $x$ is rational and $y$ is rational, then $x+y$ is rational.
+
+Let $x,y\in\Q$. By definition, $x=a/b$ and $y=c/d$ for some $a,b,c,d\in\Z$ with $b\neq0$ and
+$d\neq0$. Then
+\[
+x+y = \frac{a}{b}+\frac{c}{d} = \frac{ad+bc}{bd}.
+\]
+Since $a,b,c,d\in\Z$, closure of $\Z$ under multiplication and addition gives $ad+bc\in\Z$ and
+$bd\in\Z$; and since $b\neq0,\,d\neq0$, also $bd\neq0$. So $x+y=p/q$ for $p=ad+bc\in\Z$ and
+$q=bd\in\Z\setminus\{0\}$, which is exactly the definition of rational. Therefore $x+y$ is
+rational.
+
+This proves the contrapositive of the target: by De~Morgan, the negation of ``$x$ is irrational or
+$y$ is irrational'' is ``$x$ is rational and $y$ is rational,'' and the negation of ``$x+y$ is
+irrational'' is ``$x+y$ is rational'' --- exactly the hypothesis and conclusion just proved. Since
+the target is logically equivalent to its contrapositive, we conclude: if $x+y$ is irrational,
+then $x$ is irrational or $y$ is irrational. \qedhere
+\end{proof}
+
+\notebox{Every one of 3.1, 3.2, and 3.3 gets the actual proof technique right --- correctly
+choosing contrapositive, correctly negating, correctly computing --- and then stops one sentence
+before saying what was actually asked. This is the same habit flagged in 1.2(b), 2.1(a), and
+2.1(b), now showing up in a new guise: instead of skipping the definition-invoking line at the end
+of a direct proof, it's skipping the line that translates ``I proved $\lnot Q\Rightarrow\lnot P$''
+back into ``therefore $P\Rightarrow Q$, i.e.\ [the actual original sentence].'' Six occurrences
+across two parts is a strong enough signal to make this an explicit checklist item: \emph{after any
+contrapositive proof, the last sentence must restate the original claim in words, not just cite
+the equivalence rule.}}
+
+\end{document}

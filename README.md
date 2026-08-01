@@ -1,8 +1,8 @@
 # math-journey
 
 ![Phase](https://img.shields.io/badge/phase-1%20of%205-4C9AFF)
-![Streak](https://img.shields.io/badge/streak-3%20days-F4A259)
-![Study Days](https://img.shields.io/badge/study%20days-7-9B5DE5)
+![Streak](https://img.shields.io/badge/streak-4%20days-F4A259)
+![Study Days](https://img.shields.io/badge/study%20days-8-9B5DE5)
 ![Status](https://img.shields.io/badge/status-active-06A77D)
 
 ![Control Theory](https://img.shields.io/badge/control-theory-2E86AB)
@@ -40,12 +40,12 @@ gantt
 
 **Phase 1 · Proof Foundations** — problem-first through *Book of Proof*, six sets:
 
-`[██░░░░░░░░]` **1 / 6 sets complete**
+`[███░░░░░░░]` **2 / 6 sets complete**
 
 | Set | Chapters | Status |
 |:---:|---|:---:|
 | 1 | Sets, logic | ✓ done |
-| 2 | Counting, direct proof, contrapositive | ○ not started |
+| 2 | Counting, direct proof, contrapositive | ✓ done |
 | 3 | Contradiction, iff, set proofs, disproof | ○ not started |
 | 4 | Induction | ○ not started |
 | 5 | Relations, functions | ○ not started |
@@ -59,9 +59,9 @@ Full milestone criteria and pacing rationale are in [`ROADMAP.md`](./ROADMAP.md)
 
 Computed from `STUDY_LOG.md`'s dated entries by `streak.py` — run it after adding a new entry and update the numbers below by hand.
 
-- **Current streak:** 3 days (through 2026-07-30)
-- **Longest streak:** 3 days (2026-07-28 to 2026-07-30)
-- **Total study days logged:** 7
+- **Current streak:** 4 days (through 2026-07-31)
+- **Longest streak:** 4 days (2026-07-28 to 2026-07-31)
+- **Total study days logged:** 8
 
 ---
 
