@@ -1,8 +1,8 @@
 # math-journey
 
 ![Phase](https://img.shields.io/badge/phase-1%20of%205-4C9AFF)
-![Streak](https://img.shields.io/badge/streak-4%20days-F4A259)
-![Study Days](https://img.shields.io/badge/study%20days-8-9B5DE5)
+![Streak](https://img.shields.io/badge/streak-5%20days-F4A259)
+![Study Days](https://img.shields.io/badge/study%20days-9-9B5DE5)
 ![Status](https://img.shields.io/badge/status-active-06A77D)
 
 ![Control Theory](https://img.shields.io/badge/control-theory-2E86AB)
@@ -59,9 +59,9 @@ Full milestone criteria and pacing rationale are in [`ROADMAP.md`](./ROADMAP.md)
 
 Computed from `STUDY_LOG.md`'s dated entries by `streak.py` — run it after adding a new entry and update the numbers below by hand.
 
-- **Current streak:** 4 days (through 2026-07-31)
-- **Longest streak:** 4 days (2026-07-28 to 2026-07-31)
-- **Total study days logged:** 8
+- **Current streak:** 5 days (through 2026-08-01)
+- **Longest streak:** 5 days (2026-07-28 to 2026-08-01)
+- **Total study days logged:** 9
 
 ---
 
